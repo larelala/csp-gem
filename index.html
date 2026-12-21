@@ -816,8 +816,8 @@
     /* 연속 단일 소재용 그리드 */
     .single-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(144px, 1fr));
-      gap: 9px;
+      grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+      gap: 16px;
     }
 
     .asset-card {
@@ -1060,6 +1060,7 @@
     .modal-body {
       flex: 1;
       min-height: 0;
+      max-height: 58vh;
       overflow-y: auto;
       padding: 16px;
       display: flex;
@@ -3884,8 +3885,9 @@
         const area = document.getElementById('assetScroll');
         if (pageItems.length === 0) {
           area.innerHTML = state.items.length === 0
-            ? `<div class="empty-state"><h3>등록된 소재가 없습니다</h3><p>상단 <strong>[소재 가져오기]</strong> 버튼을 눌러 북마클릿으로 가져오거나 직접 추가하십시오.</p></div>`
+            ? `<div class="empty-state"><h3>등록된 소재가 없습니다</h3><p>아래 <strong>[소재 가져오기]</strong> 버튼을 눌러 북마클릿으로 가져오거나 직접 추가하십시오.</p><button id="emptySyncBtn" type="button" class="primary-btn" style="margin-top:4px;">소재 가져오기</button></div>`
             : `<div class="empty-state"><h3>조건에 맞는 소재가 없습니다</h3><p>검색어나 상단 분류·상태 필터를 조정해 보십시오.</p></div>`;
+          document.getElementById('emptySyncBtn')?.addEventListener('click', () => openSyncModal('script'));
           return;
         }
 

@@ -51,9 +51,10 @@
       --ver-bg: #e0f2fe;
       --ver-bd: #7dd3fc;
       --ver-tx: #0369a1;
-      --deleted-bg: #fef2f2;
-      --deleted-hover: #fee2e2;
-      --deleted-bd: #ef4444;
+      --deleted-bg: #f3f4f6;
+      --deleted-hover: #e5e7eb;
+      --deleted-bd: #d1d5db;
+      --deleted-bar: #ef4444;
       --deleted-tx: #b91c1c;
       --rec-main-bg: #dbeafe;
       --rec-main-bd: #60a5fa;
@@ -88,9 +89,10 @@
       --ver-bg: rgba(14, 165, 233, 0.18);
       --ver-bd: rgba(56, 189, 248, 0.48);
       --ver-tx: #7dd3fc;
-      --deleted-bg: rgba(239, 68, 68, 0.14);
-      --deleted-hover: rgba(239, 68, 68, 0.22);
-      --deleted-bd: #ef4444;
+      --deleted-bg: rgba(148, 163, 184, 0.12);
+      --deleted-hover: rgba(148, 163, 184, 0.2);
+      --deleted-bd: rgba(148, 163, 184, 0.4);
+      --deleted-bar: #ef4444;
       --deleted-tx: #fca5a5;
       --rec-main-bg: rgba(30, 58, 138, 0.48);
       --rec-main-bd: #3b82f6;
@@ -549,7 +551,8 @@
       font-size: 11px;
       font-weight: 600;
       color: var(--text-muted);
-      margin-left: 10px;
+      margin-left: 18px;
+      color: #9ca3af;
       white-space: nowrap;
     }
     .asset-card .manual-cat-hint {
@@ -667,7 +670,7 @@
     .list-row.is-deleted {
       background: var(--deleted-bg);
       border-color: var(--deleted-bd);
-      box-shadow: inset 4px 0 0 var(--deleted-bd);
+      box-shadow: inset 4px 0 0 var(--deleted-bar);
     }
     .list-row.is-deleted:hover {
       background: var(--deleted-hover);
@@ -807,7 +810,7 @@
     }
     .pack-header.is-deleted {
       background: var(--deleted-bg);
-      box-shadow: inset 4px 0 0 var(--deleted-bd);
+      box-shadow: inset 4px 0 0 var(--deleted-bar);
     }
     .pack-header.is-deleted:hover {
       background: var(--deleted-hover);
@@ -841,14 +844,15 @@
       transform: rotate(-90deg);
     }
     .pack-thumb {
-      width: 48px;
-      height: 48px;
-      border-radius: 7px;
+      width: 96px;
+      height: 96px;
+      border-radius: 10px;
       overflow: hidden;
       border: 1px solid var(--border);
       background: var(--surface);
       flex-shrink: 0;
     }
+    @media (max-width: 640px) { .pack-thumb { width: 72px; height: 72px; } }
     .pack-thumb img {
       width: 100%;
       height: 100%;
@@ -1943,7 +1947,7 @@
       <div id="tab-script" class="modal-body">
         <div class="sync-step">
           <span class="step-badge"><span class="step-num">1</span>북마크바 등록</span>
-          <p class="step-desc"><span class="kbd">Ctrl</span>+<span class="kbd">Shift</span>+<span class="kbd">B</span>(맥 <span class="kbd">Cmd</span>+<span class="kbd">Shift</span>+<span class="kbd">B</span>)로 북마크바를 연 뒤 아래 버튼을 끌어다 놓는다.</p>
+          <p class="step-desc"><span class="kbd">Ctrl</span>+<span class="kbd">Shift</span>+<span class="kbd">B</span>(맥 <span class="kbd">Cmd</span>+<span class="kbd">Shift</span>+<span class="kbd">B</span>)로 북마크바를 연 뒤 아래 버튼을 끌어다 놓습니다.</p>
           <div class="bookmarklet-bar">
             <a id="bookmarkletLink" class="bookmarklet-btn" href="#" draggable="true">클립스튜디오 소재 정리함</a>
           </div>
@@ -1951,7 +1955,7 @@
 
         <div class="sync-step">
           <span class="step-badge"><span class="step-num">2</span>북마클릿 코드 복사</span>
-          <p class="step-desc">코드를 복사한 뒤 북마크바의 <strong>[클립스튜디오 소재 정리함] 우클릭</strong> → 수정 → URL 칸에 붙여넣고 저장한다. 수집기 수정 후에는 반드시 다시 덮어쓴다.</p>
+          <p class="step-desc">코드를 복사한 뒤 북마크바의 <strong>[클립스튜디오 소재 정리함] 우클릭</strong> → 수정 → URL 칸에 붙여넣고 저장합니다. 수집기를 수정한 뒤에는 반드시 다시 덮어써야 합니다.</p>
           <div>
             <button id="copyBookmarkletBtn" class="primary-btn" type="button" style="height:34px;">북마클릿 코드 복사</button>
           </div>
@@ -1960,7 +1964,7 @@
 
         <div class="sync-step">
           <span class="step-badge"><span class="step-num">3</span>클립스튜디오 웹 [내 다운로드] 접속</span>
-          <p class="step-desc">아래 버튼으로 클립스튜디오 다운로드 페이지를 열고 로그인한다.</p>
+          <p class="step-desc">아래 버튼으로 클립스튜디오 다운로드 페이지를 열고 로그인합니다.</p>
           <div>
             <a class="secondary-btn" href="https://assets.clip-studio.com/ko-kr/download-list" target="_blank" rel="noopener noreferrer" style="height:34px;">내 다운로드 페이지 열기 ↗</a>
           </div>
@@ -1968,12 +1972,13 @@
 
         <div class="sync-step">
           <span class="step-badge"><span class="step-num">4</span>프로그램 실행</span>
-          <p class="step-desc">[내 다운로드] 화면에서 북마크바의 <strong>[클립스튜디오 소재 정리함]</strong>을 클릭한다.</p>
+          <label class="field-hint" style="display:flex;gap:6px;align-items:center;margin-bottom:6px;"><input type="checkbox" id="recheckAllChk" /> 이미 등록한 소재도 삭제/비공개 여부를 다시 확인합니다. (시간이 오래 걸립니다.)</label>
+          <p class="step-desc">[내 다운로드] 화면에서 북마크바의 <strong>[클립스튜디오 소재 정리함]</strong>을 클릭합니다.</p>
         </div>
 
         <div class="sync-step">
           <span class="step-badge">등록 속도</span>
-          <p class="step-desc">속도를 변경한 경우 2번에서 북마클릿 코드를 다시 복사해 URL 칸에 덮어쓴다.</p>
+          <p class="step-desc">속도를 변경한 경우 2번에서 북마클릿 코드를 다시 복사해 URL 칸에 덮어씁니다.</p>
           <select id="syncConcurrency" class="speed-select" aria-label="등록 속도 선택">
             <option value="2">안전 (동시 2개 · 느림, 서버 부담 최소)</option>
             <option value="4">보통 (동시 4개 · 안정적)</option>
@@ -2024,7 +2029,7 @@
                 <span id="myCspPreviewStatus" class="incompat-badge">사용 어려움</span>
               </div>
               <div class="ver-preview-title">예시 소재 이름 / 1234567</div>
-              <div class="field-hint">내 버전보다 높은 소재는 위 색상과 배지로 구분된다.</div>
+              <div class="field-hint">내 버전보다 높은 소재는 위 색상과 배지로 구분됩니다.</div>
             </div>
           </div>
         </div>
@@ -2045,7 +2050,7 @@
                   <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" />
                 </svg>
               </button>
-              <div class="faq-a">클립스튜디오에서 삭제되거나 비공개 처리된 소재는 상세 정보를 불러올 수 없어 자동 분류가 되지 않는다. 목록에 빨간색으로 표시되며 [직접 입력 필요] 안내가 붙으므로, 편집 버튼을 눌러 분류 폴더를 직접 입력해야 한다.</div>
+              <div class="faq-a">클립스튜디오에서 삭제되거나 비공개 처리된 소재는 상세 정보를 불러올 수 없어 자동 분류가 되지 않습니다. 목록에 연한 회색으로 표시되고 빨간색 [삭제됨/비공개] 배지와 [직접 입력 필요] 안내가 붙으므로, 편집 버튼을 눌러 분류 폴더를 직접 입력해야 합니다. 이미 등록한 소재가 나중에 삭제되어도 목록에서 지워지지 않고 같은 방식으로 표시됩니다.</div>
             </div>
             <div class="faq-item">
               <button type="button" class="faq-q-btn" aria-expanded="false">
@@ -2054,7 +2059,7 @@
                   <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" />
                 </svg>
               </button>
-              <div class="faq-a">중복으로 추가되지 않는다. 이미 등록된 소재는 자동으로 건너뛰며, 목록 상단에 다시 내려받아 올라온 업데이트 소재만 새로 읽어와 덮어쓴다.</div>
+              <div class="faq-a">중복으로 추가되지 않습니다. 이미 등록된 소재는 자동으로 건너뛰며, 목록 상단에 다시 내려받아 올라온 업데이트 소재만 새로 읽어와 덮어씁니다.</div>
             </div>
             <div class="faq-item">
               <button type="button" class="faq-q-btn" aria-expanded="false">
@@ -2063,7 +2068,7 @@
                   <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" />
                 </svg>
               </button>
-              <div class="faq-a">클립스튜디오 화면의 안내 창에서 추출 파일을 내려받은 뒤, [백업 / 복원] 탭의 파일 가져오기로 불러와 합친다.</div>
+              <div class="faq-a">클립스튜디오 화면의 안내 창에서 추출 파일을 내려받은 뒤, [백업 / 복원] 탭의 파일 가져오기로 불러와 합칩니다.</div>
             </div>
             <div class="faq-item">
               <button type="button" class="faq-q-btn" aria-expanded="false">
@@ -2072,7 +2077,7 @@
                   <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" />
                 </svg>
               </button>
-              <div class="faq-a">우측 하단 진행 현황 창의 [수집중지] 버튼을 누르거나 이 정리함 탭을 닫으면 수집이 즉시 멈춘다.</div>
+              <div class="faq-a">우측 하단 진행 현황 창의 [수집중지] 버튼을 누르거나 이 정리함 탭을 닫으면 수집이 즉시 멈춥니다.</div>
             </div>
           </div>
         </div>
@@ -2132,25 +2137,25 @@
       <!-- 탭 3: 백업 / 복원 -->
       <div id="tab-backup" class="modal-body" style="display:none;">
         <div class="backup-notice">
-          이 정리함은 별도 서버 없이 현재 브라우저 내부 저장소에 보관한다.<br />
-          기기를 옮기거나 브라우저를 초기화하기 전에 백업 파일을 미리 내려받아야 한다.
+          이 정리함은 별도 서버 없이 현재 브라우저 내부 저장소에 보관합니다.<br />
+          기기를 옮기거나 브라우저를 초기화하기 전에 백업 파일을 미리 내려받아야 합니다.
         </div>
 
         <div class="backup-grid">
           <button id="exportJsonBtn" class="backup-card" type="button">
             <strong>백업 파일 내려받기</strong>
-            <span>소재·폴더·정리 상태·설정을 파일(.json)로 저장한다.</span>
+            <span>소재·폴더·정리 상태·설정을 파일(.json)로 저장합니다.</span>
           </button>
           <label class="backup-card">
             <strong>파일 가져오기 / 복원</strong>
-            <span>백업 파일 또는 추출 파일을 불러와 병합·복원한다.</span>
+            <span>백업 파일 또는 추출 파일을 불러와 병합·복원합니다.</span>
             <input id="importBackupFile" type="file" accept=".json,application/json" style="display:none;" />
           </label>
         </div>
 
         <div class="sync-step">
           <span class="step-badge">이전 저장 데이터 복구</span>
-          <p class="step-desc">업데이트 후 기존 소재가 보이지 않는다면 같은 브라우저에 남아 있는 이전 저장소를 찾아 병합하거나 복원한다.</p>
+          <p class="step-desc">업데이트 후 기존 소재가 보이지 않는다면 같은 브라우저에 남아 있는 이전 저장소를 찾아 병합하거나 복원합니다.</p>
           <div>
             <button id="scanRecoveryBtn" class="secondary-btn" type="button" style="height:32px;">이전 / 다른 DB 복구 찾기</button>
           </div>
@@ -2213,7 +2218,7 @@
       <button id="progressHideBtn" class="secondary-btn" type="button" style="height:34px;font-size:12px;">숨기기</button>
       <button id="progressDoneCloseBtn" class="primary-btn" type="button" style="height:34px;font-size:12px;display:none;">닫기</button>
     </div>
-    <div id="progressNote" class="progress-note">이 창을 숨겨도 수집은 계속된다. 이 탭을 닫으면 수집이 멈춘다.</div>
+    <div id="progressNote" class="progress-note">이 창을 숨겨도 수집은 계속됩니다. 이 탭을 닫으면 수집이 멈춥니다.</div>
     <div id="progressLog" class="progress-log"></div>
   </div>
 
@@ -3512,6 +3517,17 @@
           return /지정하신\s*소재는\s*공개되지\s*않았습니다|공개되지\s*않았습니다|삭제된\s*소재|삭제되었습니다|指定された素材は公開されていません|公開されていません|削除された素材|not\s+published|has\s+been\s+deleted|no\s+longer\s+available|material\s+was\s+deleted/i.test(s);
         }
 
+        function isGoneDoc(doc) {
+          if (!doc) return false;
+          if (doc.querySelector('a[href*="search?type="], a[href*="uuid="]')) return false;
+          if (isLoginPage(doc, doc._resUrl)) return false;
+          var txt = getMainPlainText(doc);
+          if (isTempErrorNotice(txt)) return false;
+          var h = doc.querySelector('h1');
+          var title = h ? String(h.textContent || '').replace(/\s+/g, ' ').trim() : '';
+          return isDeletedNotice(txt) || isDeletedNotice(title) || !title || isGenericTitle(title);
+        }
+
         function isGenericTitle(t) {
           var s = String(t || '').trim();
           if (!s) return true;
@@ -4070,7 +4086,7 @@
             };
           }
 
-          if (!target.hasDetailLink || !id) {
+          if (!target.hasDetailLink || !id || target.isDeleted) {
             return makeDeletedResult('', '', '');
           }
 
@@ -4091,6 +4107,9 @@
 
           var ja = jaOk ? settled[0].value : null;
           var en = enOk ? settled[1].value : null;
+          if ((!ja || isGoneDoc(ja)) && (!en || isGoneDoc(en))) {
+            return makeDeletedResult('', '', '');
+          }
           var jaH1 = ja ? ja.querySelector('h1') : null;
           var enH1 = en ? en.querySelector('h1') : null;
           var rawPackName = (jaH1 ? jaH1.textContent : '') || (enH1 ? enH1.textContent : '') || '';
@@ -4460,6 +4479,16 @@
         const allDone = existingPack.length > 0 && existingPack.every((x) => x.done);
         const baseFallback = existingPack[0] || {};
         const orderVal = run.stamp - (Number(listPos) || 0);
+        const incomingAllDeleted = incomingItems.length > 0 && incomingItems.every((n) => n && n.status === 'deleted_owned');
+        if (incomingAllDeleted && existingPack.length) {
+          const t = incomingItems[0].thumb;
+          existingPack.forEach((o) => {
+            o.status = 'deleted_owned';
+            o.order = orderVal;
+            if (!o.thumb && isSafeImgUrl(t)) o.thumb = t;
+          });
+          return;
+        }
 
         const nextItems = incomingItems.map((n) => {
           const norm = normalizeItem({ ...n, contentId: cid });
@@ -4467,7 +4496,7 @@
           const same = (norm.uuid && byUuid.get(norm.uuid)) || bySub.get(`${norm.packName}|${norm.subName || ''}`);
           const nextStatus = norm.status === 'deleted_owned'
             ? 'deleted_owned'
-            : (same ? same.status : 'registered');
+            : 'registered';
           const merged = {
             id: same ? same.id : uid('it'),
             contentId: cid,
@@ -4517,13 +4546,13 @@
             const bar = document.getElementById('progressBar');
             bar.max = 1;
             bar.value = 0;
-            document.getElementById('progressTitle').textContent = '구버전 북마클릿이 실행됐다.';
+            document.getElementById('progressTitle').textContent = '구버전 북마클릿이 실행되었습니다.';
             const note = document.getElementById('progressNote');
             note.classList.add('is-error');
-            note.textContent = '북마크바의 코드가 예전 버전이라 삭제됨/비공개 소재가 실패 처리된다. [소재 가져오기] → 2번 [북마클릿 코드 복사]로 북마크 URL을 덮어쓴 뒤 다시 실행한다.';
+            note.textContent = '북마크바의 코드가 예전 버전이라 삭제됨/비공개 소재가 실패 처리됩니다. [소재 가져오기] → 2번 [북마클릿 코드 복사]로 북마크 URL을 덮어쓴 뒤 다시 실행하세요.';
             prependProgressLog(`차단됨: 구버전 북마클릿 (v${colVer || '이전'} → 필요 v${COLLECTOR_VER})`);
             updateProgressIndicators();
-            showToast('구버전 북마클릿이다. 2번 코드를 다시 복사해 덮어쓴다.', { error: true });
+            showToast('구버전 북마클릿입니다. 2번 코드를 다시 복사해 덮어쓰세요.', { error: true });
             return;
           }
           const knownMap = {};
@@ -4541,7 +4570,7 @@
               source: ORG_SRC,
               channel: CHANNEL,
               type: 'READY',
-              knownMap,
+              knownMap: (document.getElementById('recheckAllChk') && document.getElementById('recheckAllChk').checked) ? {} : knownMap,
               lastScanCompleted: Boolean(state.lastScanCompleted),
               topAnchorIds: Array.isArray(state.topAnchorIds) ? state.topAnchorIds : [],
             }, e.origin);
@@ -4572,7 +4601,7 @@
           bar.value = 0;
           const note = document.getElementById('progressNote');
           note.classList.remove('is-error');
-          note.textContent = '이 창을 숨겨도 수집은 계속된다. 이 탭을 닫으면 수집이 멈춘다.';
+          note.textContent = '이 창을 숨겨도 수집은 계속됩니다. 이 탭을 닫으면 수집이 멈춥니다.';
           document.getElementById('progressTitle').textContent = run.total > 0
             ? `소재 ${run.total}개 수집을 시작합니다. (중복 ${run.skipped}개 건너뜀)`
             : `새로 추가할 소재가 없습니다. (중복 ${run.skipped}개 건너뜀)`;
@@ -5406,10 +5435,10 @@
             detected.textContent = `적용된 기준 버전: Ver.${state.myCspVersion} (이보다 높은 버전 요구 소재 강조)`;
             detected.style.color = 'var(--accent)';
           } else if (raw) {
-            detected.textContent = '예: 2.0, 3.1, 4.0.2 처럼 소수점까지 입력한다.';
+            detected.textContent = '예: 2.0, 3.1, 4.0.2 처럼 소수점까지 입력합니다.';
             detected.style.color = 'var(--danger)';
           } else {
-            detected.textContent = '버전을 입력하지 않으면 자동 비교 강조가 꺼진다.';
+            detected.textContent = '버전을 입력하지 않으면 자동 비교 강조가 꺼집니다.';
             detected.style.color = 'var(--text-muted)';
           }
         }

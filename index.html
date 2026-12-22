@@ -1547,6 +1547,11 @@
       background: var(--surface-soft);
       border: 1px solid var(--border-subtle);
     }
+    .progress-note.is-error {
+      color: var(--danger);
+      background: var(--danger-bg);
+      border-color: var(--danger-bd);
+    }
     .progress-log {
       max-height: 130px;
       overflow-y: auto;
@@ -1946,7 +1951,7 @@
 
         <div class="sync-step">
           <span class="step-badge"><span class="step-num">2</span>북마클릿 코드 복사</span>
-          <p class="step-desc">코드를 복사한 뒤 북마크바의 <strong>[클립스튜디오 소재 정리함] 우클릭</strong> → 수정 → URL 칸에 붙여넣고 저장한다.</p>
+          <p class="step-desc">코드를 복사한 뒤 북마크바의 <strong>[클립스튜디오 소재 정리함] 우클릭</strong> → 수정 → URL 칸에 붙여넣고 저장한다. 수집기 수정 후에는 반드시 다시 덮어쓴다.</p>
           <div>
             <button id="copyBookmarkletBtn" class="primary-btn" type="button" style="height:34px;">북마클릿 코드 복사</button>
           </div>
@@ -2252,6 +2257,7 @@
       const ORG_SRC = `CSP_ORG_V5_HOST_${PATH_HASH}`;
       const WIN_NAME = `csp_org_v5_win_${PATH_HASH}`;
       const HASH_IMPORT_PREFIX = `#csp-v5-import-${PATH_HASH}=`;
+      const COLLECTOR_VER = 6;
 
       try {
         if (!window.name || window.name.startsWith('csp_org_')) {
@@ -3171,7 +3177,7 @@
       // =====================================================================
       // 6. 고속 수집기 (assets.clip-studio.com 내부 실행 — 외부 참조 금지)
       // =====================================================================
-      async function cspCollectV5(APP, CONC, CH, COL_SRC, ORG_SRC, WIN_NAME) {
+      async function cspCollectV5(APP, CONC, CH, COL_SRC, ORG_SRC, WIN_NAME, COL_VER) {
         var O = 'https://assets.clip-studio.com';
         var stopLocked = false;
         var paused = false;
@@ -3329,7 +3335,7 @@
                 return resolve(false);
               }
               try {
-                orgWin.postMessage({ source: COL_SRC, channel: CH, type: 'HELLO' }, targetOrigin);
+                orgWin.postMessage({ source: COL_SRC, channel: CH, type: 'HELLO', collectorVer: COL_VER || 0 }, targetOrigin);
               } catch (e) {}
               tries += 1;
               if (tries > 40) {
@@ -3388,9 +3394,21 @@
                 await sleepC(800 * (attempt + 1));
                 continue;
               }
+              if (res.status === 403) {
+                var fTxt = '';
+                try { fTxt = await res.text(); } catch (e) {}
+                if (isDeletedNotice(fTxt)) {
+                  var forbErr = new Error('HTTP 403');
+                  forbErr.isDeleted = true;
+                  throw forbErr;
+                }
+                throw new Error('HTTP 403');
+              }
               if (!res.ok) throw new Error('HTTP ' + res.status);
               var html = await res.text();
-              return new DOMParser().parseFromString(html, 'text/html');
+              var parsedDoc = new DOMParser().parseFromString(html, 'text/html');
+              parsedDoc._resUrl = res.url || url;
+              return parsedDoc;
             } catch (err) {
               controllers.delete(ctrl);
               if (stopLocked || (err && err.name === 'AbortError')) throw new Error('STOPPED');
@@ -3489,27 +3507,44 @@
         }
 
         function isDeletedNotice(txt) {
-          return /공개되지\s*않|공개\s*중지|공개\s*종료|비공개|삭제된?\s*소재|삭제됨|삭제되었습니다|삭제\s*처리|열람할\s*수\s*없|찾을\s*수\s*없|公開されていません|公開されておりません|公開終了|公開停止|削除され|削除済|非公開|利用できません|見つかりません|has been deleted|deleted material|was deleted|no longer available|not been published|not published|is not public|is private|private material|unavailable|not found|removed material|cannot be displayed|access denied/i.test(String(txt || ''));
+          var s = String(txt || '');
+          if (!s) return false;
+          return /지정하신\s*소재는\s*공개되지\s*않았습니다|공개되지\s*않았습니다|삭제된\s*소재|삭제되었습니다|指定された素材は公開されていません|公開されていません|削除された素材|not\s+published|has\s+been\s+deleted|no\s+longer\s+available|material\s+was\s+deleted/i.test(s);
         }
 
         function isGenericTitle(t) {
-          var s = String(t || '').replace(/\s+/g, ' ').trim();
+          var s = String(t || '').trim();
           if (!s) return true;
-          if (/^(?:clip\s*studio\s*assets|error|errors|404\b|403\b|not\s*found|エラー|ページが見つかりません|오류|안내)$/i.test(s)) return true;
-          if (isDeletedNotice(s) && s.length <= 60) return true;
-          return false;
+          return /^(CLIP\s*STUDIO\s*ASSETS|Assets|클립\s*스튜디오\s*소재|상세\s*정보|Detail|素材詳細)$/i.test(s);
         }
 
-        function isLoginPage(doc) {
+        function isLoginPage(doc, resUrl) {
           if (!doc) return false;
-          return Boolean(doc.querySelector('input[type="password"], form[action*="login"], form[action*="signin"]'));
+          if (resUrl && /\/(login|signin|auth)\b/i.test(resUrl)) return true;
+          // 헤더·숨은 모달 로그인 폼 오탐 방지: 본문 영역 내 비밀번호 입력칸이 있고 소재 링크가 없을 때만 판별
+          var scope = doc.querySelector('main, [role="main"], #main, #content, .content') || doc.body;
+          if (!scope || !scope.querySelector('input[type="password"]')) return false;
+          var hasTypeLink = Boolean(doc.querySelector('a[href*="search?type="]'));
+          var hasUuidLink = Boolean(doc.querySelector('a[href*="uuid="]'));
+          return !hasTypeLink && !hasUuidLink;
+        }
+
+        function getMainPlainText(doc) {
+          if (!doc) return '';
+          var mainEl = doc.querySelector('main, [role="main"], #main, #content');
+          var raw = mainEl ? (mainEl.textContent || '') : (doc.body ? (doc.body.textContent || '') : '');
+          return raw.replace(/\s+/g, ' ').trim();
+        }
+
+        function isTempErrorNotice(txt) {
+          return /too many requests|rate limit|maintenance|temporarily unavailable|점검|일시적|アクセス集中|メンテナンス|しばらくしてから/i.test(String(txt || ''));
         }
 
         function isBadMetaAncestor(el, root) {
           var cur = el;
           while (cur && cur !== root) {
             var cls = String(cur.className || '');
-            if (/author|creator|profile|avatar|price|downloadcount|download-count/i.test(cls)) return true;
+            if (/author|creator|profile|avatar|price|downloadcount|download-count|user-name|username|nickname|gold|clippy/i.test(cls)) return true;
             cur = cur.parentElement;
           }
           return false;
@@ -3537,30 +3572,26 @@
         }
 
         function findCardRoot(anchor) {
+          if (!anchor) return null;
+          var semantic = anchor.closest ? anchor.closest('li, article, tr') : null;
+          if (semantic && getDistinctDetailIds(semantic).size === 1) {
+            return semantic;
+          }
           var cur = anchor;
-          var best = anchor.parentElement || anchor;
-          for (var step = 0; step < 6; step++) {
+          var best = anchor;
+          for (var step = 0; step < 8; step++) {
             var parent = cur.parentElement;
             if (!parent) break;
-            var tag = (cur.tagName || '').toUpperCase();
-            if (tag === 'LI' || tag === 'ARTICLE' || tag === 'TR') {
-              best = cur;
-              break;
-            }
             var pTag = (parent.tagName || '').toUpperCase();
-            if (pTag === 'BODY' || pTag === 'MAIN' || pTag === 'FORM' || pTag === 'HEADER' || pTag === 'FOOTER' || pTag === 'NAV') {
+            if (pTag === 'BODY' || pTag === 'MAIN' || pTag === 'FORM' || pTag === 'HEADER' || pTag === 'FOOTER' || pTag === 'NAV' || pTag === 'UL' || pTag === 'OL' || pTag === 'TBODY' || pTag === 'TABLE') {
+              best = cur;
               break;
             }
             if (getDistinctDetailIds(parent).size > 1) {
               best = cur;
               break;
             }
-            var pCls = String(parent.className || '');
-            if (pTag === 'UL' || pTag === 'OL' || pTag === 'TBODY') {
-              best = cur;
-              break;
-            }
-            if (/list|grid|wrap|container/i.test(pCls) && parent.children.length > 1) {
+            if (parent.children.length > 4 && (parent.textContent || '').length > 600) {
               best = cur;
               break;
             }
@@ -3601,9 +3632,10 @@
           var imgs = card.querySelectorAll('img');
           for (var ii = 0; ii < imgs.length; ii++) {
             var img = imgs[ii];
+            if (isBadMetaAncestor(img, card)) continue;
             var src = img.getAttribute('data-src') || img.getAttribute('data-original') || img.getAttribute('data-lazy') || img.getAttribute('src') || '';
             if (!src || /^data:image\/(gif|svg)/i.test(src)) continue;
-            if (/\/(icon|avatar|profile|badge|spinner|loading)\b/i.test(src)) continue;
+            if (/\/(icon|avatar|profile|badge|spinner|loading|user)\b/i.test(src)) continue;
             try {
               thumb = new URL(src, O).href;
               if (/thumb|material|assets|description/i.test(thumb)) break;
@@ -3627,6 +3659,18 @@
             if (!isNoiseTitle(nt) && !isGenericTitle(nt) && nt !== cspType && nt.length <= 120) {
               packName = nt;
               break;
+            }
+          }
+          if (!packName) {
+            var detailLinks = card.querySelectorAll('a[href*="detail?id="]');
+            for (var dli = 0; dli < detailLinks.length; dli++) {
+              var dl = detailLinks[dli];
+              if (isBadMetaAncestor(dl, card)) continue;
+              var dt = (dl.getAttribute('title') || dl.textContent || '').replace(/\s+/g, ' ').trim();
+              if (!isNoiseTitle(dt) && !isGenericTitle(dt) && dt !== cspType && dt.length <= 120) {
+                packName = dt;
+                break;
+              }
             }
           }
           if (!packName && anchor) {
@@ -4049,34 +4093,36 @@
           var en = enOk ? settled[1].value : null;
           var jaH1 = ja ? ja.querySelector('h1') : null;
           var enH1 = en ? en.querySelector('h1') : null;
+          var rawPackName = (jaH1 ? jaH1.textContent : '') || (enH1 ? enH1.textContent : '') || '';
+          var packName = String(rawPackName || '').replace(/\s+/g, ' ').trim();
+          if (isGenericTitle(packName)) packName = '';
           var jaOg = ja ? ja.querySelector('meta[property="og:image"], meta[name="og:image"]') : null;
           var enOg = en ? en.querySelector('meta[property="og:image"], meta[name="og:image"]') : null;
           var ogThumb = (jaOg && jaOg.content) || (enOg && enOg.content) || '';
           var isGenericOg = /\/(?:ogp|default|common|assets_og|noimage|no_image)\b/i.test(ogThumb);
-          var packThumb = (!isGenericOg && ogThumb) || target.thumb || '';
-          var deletedThumb = target.thumb || (!isGenericOg ? ogThumb : '');
-          var enFiles = en ? filesOfDoc(en, id) : new Map();
+          var packThumb = (!isGenericOg && ogThumb) ? ogThumb : (target.thumb || '');
+          var deletedThumb = target.thumb || ((!isGenericOg && ogThumb) ? ogThumb : '');
           var jaFiles = ja ? filesOfDoc(ja, id) : new Map();
-          var rawPackName = originalName(jaH1, enH1);
-          var packName = isGenericTitle(rawPackName) ? '' : rawPackName;
-
-          var hasLoginWall = (ja && isLoginPage(ja)) || (en && isLoginPage(en));
+          var enFiles = en ? filesOfDoc(en, id) : new Map();
+          var hasLoginWall = (ja && isLoginPage(ja, ja._resUrl)) || (en && isLoginPage(en, en._resUrl));
           var hasNoFiles = jaFiles.size === 0 && enFiles.size === 0;
           var hasValidTypeLink = Boolean(
             (ja && ja.querySelector('a[href*="search?type="]')) ||
             (en && en.querySelector('a[href*="search?type="]'))
           );
-          var errBoxJa = ja ? ja.querySelector('.error, .notFound, [class*="error"], [class*="not-found"], [class*="deleted"], [class*="private"], [class*="unpublished"], main') : null;
-          var errBoxEn = en ? en.querySelector('.error, .notFound, [class*="error"], [class*="not-found"], [class*="deleted"], [class*="private"], [class*="unpublished"], main') : null;
-          var errTxtJa = errBoxJa ? (errBoxJa.textContent || '').replace(/\s+/g, ' ').trim() : '';
-          var errTxtEn = errBoxEn ? (errBoxEn.textContent || '').replace(/\s+/g, ' ').trim() : '';
-
-          var looksDeletedDetail = (!hasLoginWall && hasNoFiles) && (
-            !packName ||
+          var mainTxtJa = getMainPlainText(ja);
+          var mainTxtEn = getMainPlainText(en);
+          var hasBody = Boolean(mainTxtJa || mainTxtEn);
+          var hasDeletedText =
             isDeletedNotice(jaH1 ? jaH1.textContent : '') ||
             isDeletedNotice(enH1 ? enH1.textContent : '') ||
-            (!hasValidTypeLink && (isDeletedNotice(errTxtJa) || isDeletedNotice(errTxtEn))) ||
-            /^404\b|^403\b|not found/i.test(String(rawPackName || '').trim())
+            (!hasValidTypeLink && (isDeletedNotice(mainTxtJa) || isDeletedNotice(mainTxtEn)));
+
+          var looksDeletedDetail = hasDeletedText || (
+            !hasLoginWall && hasNoFiles && hasBody && !isTempErrorNotice(mainTxtJa + ' ' + mainTxtEn) && (
+              !packName ||
+              /^404\b|^403\b|not found/i.test(String(rawPackName || '').trim())
+            )
           );
 
           if (looksDeletedDetail || target.isDeleted) {
@@ -4086,8 +4132,13 @@
           }
 
           if (!packName) {
-            if (target.packName) return makeDeletedResult(deletedThumb, '', '');
-            throw new Error('상세 페이지 제목 없음');
+            if (hasLoginWall) {
+              throw new Error('로그인 확인 필요');
+            }
+            if (isTempErrorNotice(mainTxtJa + ' ' + mainTxtEn)) {
+              throw new Error('일시적 서버 응답 제한');
+            }
+            return makeDeletedResult(deletedThumb, target.packName || '', '');
           }
 
           var packType = (en ? typeOfDoc(en) : '') || (ja ? typeOfDoc(ja) : '') || target.cspType || '기타';
@@ -4231,7 +4282,7 @@
         const appUrl = (detectCurrentHostedUrl() || (state && state.hostedUrl) || '').trim().split('#')[0];
         if (!isHttpUrl(appUrl)) return '#';
         const conc = (state && [2, 4, 6, 8, 10].includes(Number(state.syncConcurrency))) ? Number(state.syncConcurrency) : 6;
-        const payload = `(${cspCollectV5.toString()})(${JSON.stringify(appUrl)},${conc},${JSON.stringify(CHANNEL)},${JSON.stringify(COLLECTOR_SRC)},${JSON.stringify(ORG_SRC)},${JSON.stringify(WIN_NAME)});void 0`;
+        const payload = `(${cspCollectV5.toString()})(${JSON.stringify(appUrl)},${conc},${JSON.stringify(CHANNEL)},${JSON.stringify(COLLECTOR_SRC)},${JSON.stringify(ORG_SRC)},${JSON.stringify(WIN_NAME)},${COLLECTOR_VER});void 0`;
         return 'javascript:' + encodeURIComponent(payload);
       }
 
@@ -4454,6 +4505,27 @@
         run.collectorWin = e.source;
 
         if (d.type === 'HELLO') {
+          const colVer = Number(d.collectorVer || 0);
+          if (colVer < COLLECTOR_VER) {
+            try {
+              e.source.postMessage({ source: ORG_SRC, channel: CHANNEL, type: 'STOP' }, e.origin);
+            } catch (err) {}
+            run.active = false;
+            run.paused = false;
+            run.hasSession = true;
+            run.hidden = false;
+            const bar = document.getElementById('progressBar');
+            bar.max = 1;
+            bar.value = 0;
+            document.getElementById('progressTitle').textContent = '구버전 북마클릿이 실행됐다.';
+            const note = document.getElementById('progressNote');
+            note.classList.add('is-error');
+            note.textContent = '북마크바의 코드가 예전 버전이라 삭제됨/비공개 소재가 실패 처리된다. [소재 가져오기] → 2번 [북마클릿 코드 복사]로 북마크 URL을 덮어쓴 뒤 다시 실행한다.';
+            prependProgressLog(`차단됨: 구버전 북마클릿 (v${colVer || '이전'} → 필요 v${COLLECTOR_VER})`);
+            updateProgressIndicators();
+            showToast('구버전 북마클릿이다. 2번 코드를 다시 복사해 덮어쓴다.', { error: true });
+            return;
+          }
           const knownMap = {};
           state.items.forEach((it) => {
             const cid = String(it.contentId || '').replace(/\D+/g, '');
@@ -4498,6 +4570,9 @@
           const bar = document.getElementById('progressBar');
           bar.max = Math.max(1, run.total);
           bar.value = 0;
+          const note = document.getElementById('progressNote');
+          note.classList.remove('is-error');
+          note.textContent = '이 창을 숨겨도 수집은 계속된다. 이 탭을 닫으면 수집이 멈춘다.';
           document.getElementById('progressTitle').textContent = run.total > 0
             ? `소재 ${run.total}개 수집을 시작합니다. (중복 ${run.skipped}개 건너뜀)`
             : `새로 추가할 소재가 없습니다. (중복 ${run.skipped}개 건너뜀)`;
@@ -4529,7 +4604,8 @@
             scheduleRunRender();
           } else {
             run.fail += 1;
-            prependProgressLog(`실패 ${d.id}: ${d.error || '오류'}`);
+            const errMsg = d.error || '오류';
+            prependProgressLog(`실패 ${d.id}: ${errMsg}${errMsg.includes('상세 페이지 제목 없음') ? ' (2번 북마클릿 재복사 필요)' : ''}`);
           }
           updateProgressStats();
           updateProgressIndicators();

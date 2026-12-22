@@ -51,9 +51,9 @@
       --ver-bg: #e0f2fe;
       --ver-bd: #7dd3fc;
       --ver-tx: #0369a1;
-      --deleted-bg: #f3f4f6;
-      --deleted-hover: #e5e7eb;
-      --deleted-bd: #d1d5db;
+      --deleted-bg: #d9dde3;
+      --deleted-hover: #cdd2da;
+      --deleted-bd: #aeb5c0;
       --deleted-bar: #b4584d;
       --del-badge-bg: #f9e0dc;
       --del-badge-tx: #7a1f17;
@@ -92,8 +92,8 @@
       --ver-bg: rgba(14, 165, 233, 0.18);
       --ver-bd: rgba(56, 189, 248, 0.48);
       --ver-tx: #7dd3fc;
-      --deleted-bg: rgba(148, 163, 184, 0.12);
-      --deleted-hover: rgba(148, 163, 184, 0.2);
+      --deleted-bg: rgba(148, 163, 184, 0.24);
+      --deleted-hover: rgba(148, 163, 184, 0.32);
       --deleted-bd: rgba(148, 163, 184, 0.4);
       --deleted-bar: #d9776b;
       --del-badge-bg: rgba(248, 113, 113, 0.16);
@@ -891,7 +891,9 @@
     }
     .pack-title-text {
       word-break: break-word;
+      cursor: pointer;
     }
+    .pack-title-text:hover { text-decoration: underline; }
     .pack-header-actions {
       display: flex;
       align-items: center;
@@ -1963,7 +1965,7 @@
 
         <div class="sync-step">
           <span class="step-badge"><span class="step-num">2</span>북마클릿 코드 복사</span>
-          <p class="step-desc">코드를 복사한 뒤 북마크바의 <strong>[클립스튜디오 소재 정리함] 우클릭</strong> → 수정 → URL 칸에 붙여넣고 저장합니다. 수집기를 수정한 뒤에는 반드시 다시 덮어써야 합니다.</p>
+          <p class="step-desc">코드를 복사한 뒤 북마크바의 <strong>[클립스튜디오 소재 정리함] 우클릭</strong> → 수정 → URL 칸에 붙여넣고 저장합니다.</p>
           <div>
             <button id="copyBookmarkletBtn" class="primary-btn" type="button" style="height:34px;">북마클릿 코드 복사</button>
           </div>
@@ -1980,7 +1982,7 @@
 
         <div class="sync-step">
           <span class="step-badge"><span class="step-num">4</span>프로그램 실행</span>
-          <label class="field-hint" style="display:flex;gap:6px;align-items:center;margin-bottom:6px;"><input type="checkbox" id="recheckAllChk" /> 이미 등록한 소재도 삭제/비공개 여부를 확인합니다. (소재당 1회 요청, 등록 소재가 많으면 시간이 걸립니다.)</label>
+          <label class="field-hint" style="display:flex;gap:8px;align-items:center;margin-bottom:8px;font-size:14px;font-weight:600;line-height:1.5;color:var(--text);"><input type="checkbox" id="recheckAllChk" /> 이미 등록한 소재도 삭제/비공개 여부를 확인합니다. (소재당 1회 요청, 등록 소재가 많으면 시간이 걸립니다.)</label>
           <p class="step-desc">[내 다운로드] 화면에서 북마크바의 <strong>[클립스튜디오 소재 정리함]</strong>을 클릭합니다.</p>
         </div>
 
@@ -4949,7 +4951,7 @@
                 <div class="pack-meta">
                   <div class="pack-badges">${badges.join('')}</div>
                   <div class="pack-title-line">
-                    <span class="pack-title-text">${esc(g.packName)}</span>
+                    <span class="pack-title-text" data-open-cid="${esc(g.contentId || '')}" title="클릭하면 클립스튜디오 소재 페이지가 열립니다.">${esc(g.packName)}</span>
                     <span class="pack-sep">/</span><span class="pack-id">${esc(g.contentId || '번호 없음')}</span>
                     <span class="count-pill">${g.items.length}개</span>
                   </div>
@@ -5267,15 +5269,12 @@
         });
         updateToggleAllPacksBtn();
 
-        scroll.querySelectorAll('.pack-header').forEach((hdr) => {
-          hdr.addEventListener('click', async () => {
-            const name = hdr.dataset.packName || '';
-            if (!name) return;
-            await copyToClipboard(name);
-            showToast(`복사됨: ${name}`);
-            hdr.classList.remove('copy-flash');
-            void hdr.offsetWidth;
-            hdr.classList.add('copy-flash');
+        scroll.querySelectorAll('.pack-title-text[data-open-cid]').forEach((el) => {
+          el.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const cid = String(el.dataset.openCid || '').replace(/\D+/g, '');
+            if (!cid) return showToast('소재 번호가 없어 웹사이트를 열 수 없습니다.', { error: true });
+            window.open(`https://assets.clip-studio.com/ko-kr/detail?id=${cid}`, '_blank', 'noopener');
           });
         });
 
@@ -5358,8 +5357,14 @@
         const it = state.items.find((x) => x.id === id);
         if (!it) return;
         const text = isMultiItem(it) ? it.subName : it.packName;
-        await copyToClipboard(text);
+        const copied = await copyToClipboard(text);
+        if (copied === false) return showToast('복사에 실패했습니다.', { error: true });
         showToast(`복사됨: ${text}`);
+        if (!it.done) {
+          it.done = true;
+          saveState();
+          renderAll();
+        }
         const el = document.getElementById(`item-${id}`);
         if (el) {
           el.classList.remove('copy-flash');

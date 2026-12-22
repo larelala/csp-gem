@@ -54,7 +54,10 @@
       --deleted-bg: #f3f4f6;
       --deleted-hover: #e5e7eb;
       --deleted-bd: #d1d5db;
-      --deleted-bar: #ef4444;
+      --deleted-bar: #b4584d;
+      --del-badge-bg: #f9e0dc;
+      --del-badge-tx: #7a1f17;
+      --del-badge-bd: #d99a91;
       --deleted-tx: #b91c1c;
       --rec-main-bg: #dbeafe;
       --rec-main-bd: #60a5fa;
@@ -92,7 +95,10 @@
       --deleted-bg: rgba(148, 163, 184, 0.12);
       --deleted-hover: rgba(148, 163, 184, 0.2);
       --deleted-bd: rgba(148, 163, 184, 0.4);
-      --deleted-bar: #ef4444;
+      --deleted-bar: #d9776b;
+      --del-badge-bg: rgba(248, 113, 113, 0.16);
+      --del-badge-tx: #fecaca;
+      --del-badge-bd: rgba(248, 113, 113, 0.42);
       --deleted-tx: #fca5a5;
       --rec-main-bg: rgba(30, 58, 138, 0.48);
       --rec-main-bd: #3b82f6;
@@ -539,12 +545,13 @@
     .deleted-badge {
       display: inline-flex;
       align-items: center;
-      font-size: 10.5px;
-      font-weight: 800;
-      padding: 2px 7px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
       border-radius: 5px;
-      background: var(--danger);
-      color: #fff;
+      background: var(--del-badge-bg);
+      color: var(--del-badge-tx);
+      border: 1px solid var(--del-badge-bd);
       white-space: nowrap;
     }
     .manual-cat-hint {
@@ -961,16 +968,17 @@
       position: absolute;
       top: 6px;
       left: 6px;
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      background: rgba(15, 23, 42, 0.56);
-      backdrop-filter: blur(4px);
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(15, 23, 42, 0.28);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
     }
+    .card-cb-wrap .csp-cb { width: 16px; height: 16px; }
     .card-more-btn {
       position: absolute;
       top: 6px;
@@ -1972,7 +1980,7 @@
 
         <div class="sync-step">
           <span class="step-badge"><span class="step-num">4</span>프로그램 실행</span>
-          <label class="field-hint" style="display:flex;gap:6px;align-items:center;margin-bottom:6px;"><input type="checkbox" id="recheckAllChk" /> 이미 등록한 소재도 삭제/비공개 여부를 다시 확인합니다. (시간이 오래 걸립니다.)</label>
+          <label class="field-hint" style="display:flex;gap:6px;align-items:center;margin-bottom:6px;"><input type="checkbox" id="recheckAllChk" /> 이미 등록한 소재도 삭제/비공개 여부를 확인합니다. (소재당 1회 요청, 등록 소재가 많으면 시간이 걸립니다.)</label>
           <p class="step-desc">[내 다운로드] 화면에서 북마크바의 <strong>[클립스튜디오 소재 정리함]</strong>을 클릭합니다.</p>
         </div>
 
@@ -2262,7 +2270,7 @@
       const ORG_SRC = `CSP_ORG_V5_HOST_${PATH_HASH}`;
       const WIN_NAME = `csp_org_v5_win_${PATH_HASH}`;
       const HASH_IMPORT_PREFIX = `#csp-v5-import-${PATH_HASH}=`;
-      const COLLECTOR_VER = 7;
+      const COLLECTOR_VER = 8;
 
       try {
         if (!window.name || window.name.startsWith('csp_org_')) {
@@ -2822,6 +2830,30 @@
         return createInitialState();
       }
 
+      const TAB_ID = Math.random().toString(36).slice(2);
+      let syncBc = null;
+      let syncTimer = null;
+      async function syncFromDb() {
+        if (saveDirty || saveTimer) { syncTimer = setTimeout(syncFromDb, 700); return; }
+        try {
+          const db = await openDb();
+          const main = await readIdbKey(db, 'main');
+          if (!main || !Array.isArray(main.items)) return;
+          state = normalizeLoadedState(main);
+          renderAll();
+        } catch (e) {}
+      }
+      try {
+        if ('BroadcastChannel' in window) {
+          syncBc = new BroadcastChannel('csp-org-' + PATH_HASH);
+          syncBc.onmessage = (ev) => {
+            if (!ev.data || ev.data.from === TAB_ID || !stateLoaded) return;
+            clearTimeout(syncTimer);
+            syncTimer = setTimeout(syncFromDb, 500);
+          };
+        }
+      } catch (e) {}
+
       function saveState() {
         saveDirty = true;
         if (saveTimer) clearTimeout(saveTimer);
@@ -2859,6 +2891,7 @@
             }
           }
         }
+        try { if (syncBc) syncBc.postMessage({ from: TAB_ID }); } catch (e) {}
         updateStorageInfoText();
       }
 
@@ -3318,6 +3351,7 @@
 
         var connected = false;
         var knownMap = {};
+        var recheck = false;
         var lastScanCompleted = false;
         var topAnchorIds = [];
 
@@ -3328,6 +3362,7 @@
               if (e.origin !== targetOrigin || !e.data) return;
               if (e.data.source === ORG_SRC && e.data.channel === CH && e.data.type === 'READY') {
                 knownMap = e.data.knownMap || {};
+                recheck = Boolean(e.data.recheck);
                 lastScanCompleted = Boolean(e.data.lastScanCompleted);
                 topAnchorIds = Array.isArray(e.data.topAnchorIds) ? e.data.topAnchorIds : [];
                 cleanup();
@@ -3949,16 +3984,22 @@
           var knownKey = ent.id ? ent.id : ('delname:' + ent.packName);
           var known = knownKey ? knownMap[knownKey] : null;
           var isDetailOnly = !isDownloadList;
+          var quickCheck = false;
           if (!fallbackMode && !isDetailOnly && known) {
             var curSig = ent.sig || '';
             var sigChanged = Boolean(curSig && known.sig && curSig !== known.sig);
             var bumpedToTop = Boolean(ent.id && lastScanCompleted && ti < 15 && prevTopSet.size > 0 && !prevTopSet.has(ent.id));
             if (!sigChanged && !bumpedToTop) {
-              skippedCount += 1;
-              continue;
+              if (recheck && !known.deleted) {
+                quickCheck = true;
+              } else if (!recheck || !known.deleted) {
+                skippedCount += 1;
+                continue;
+              }
             }
           }
           targets.push({
+            quick: quickCheck,
             id: ent.id || '',
             key: ent.key || '',
             idx: ti,
@@ -4092,6 +4133,16 @@
           }
 
           if (!target.hasDetailLink || !id || target.isDeleted) {
+            return makeDeletedResult('', '', '');
+          }
+
+          if (target.quick) {
+            try {
+              var qd = await fetchDoc(O + '/ja-jp/detail?id=' + id);
+              if (!isGoneDoc(qd)) return { id: id, listPos: target.idx, quickOk: true, items: [] };
+            } catch (qe) {
+              if (!(qe && qe.isDeleted)) throw qe;
+            }
             return makeDeletedResult('', '', '');
           }
 
@@ -4252,6 +4303,7 @@
                   listPos: packed.listPos,
                   packMeta: packed.packMeta,
                   items: packed.items,
+                  quickOk: Boolean(packed.quickOk),
                   reqCount: reqCount,
                   retryCount: retryCount,
                 });
@@ -4411,7 +4463,7 @@
       function sendCollectorCmd(type) {
         if (run.collectorWin && !run.collectorWin.closed) {
           try {
-            run.collectorWin.postMessage({ source: ORG_SRC, channel: CH, type }, 'https://assets.clip-studio.com');
+            run.collectorWin.postMessage({ source: ORG_SRC, channel: CHANNEL, type }, 'https://assets.clip-studio.com');
           } catch (e) {}
         }
       }
@@ -4495,10 +4547,16 @@
           return;
         }
 
+        const incUuids = new Set(incomingItems.map((n) => n && n.uuid).filter(Boolean));
+        const usedOld = new Set();
         const nextItems = incomingItems.map((n) => {
           const norm = normalizeItem({ ...n, contentId: cid });
           if (!norm) return null;
-          const same = (norm.uuid && byUuid.get(norm.uuid)) || bySub.get(`${norm.packName}|${norm.subName || ''}`);
+          let same = (norm.uuid && byUuid.get(norm.uuid)) || bySub.get(`${norm.packName}|${norm.subName || ''}`);
+          if (!same && existingPack.length === incomingItems.length) {
+            same = existingPack.find((o) => !usedOld.has(o) && !(o.uuid && incUuids.has(o.uuid)));
+          }
+          if (same) usedOld.add(same);
           const nextStatus = norm.status === 'deleted_owned'
             ? 'deleted_owned'
             : 'registered';
@@ -4564,8 +4622,11 @@
           state.items.forEach((it) => {
             const cid = String(it.contentId || '').replace(/\D+/g, '');
             if (cid) {
-              if (!knownMap[cid]) knownMap[cid] = { sig: it.cardSig || '' };
-              else if (it.cardSig && !knownMap[cid].sig) knownMap[cid].sig = it.cardSig;
+              if (!knownMap[cid]) knownMap[cid] = { sig: it.cardSig || '', deleted: it.status === 'deleted_owned' };
+              else {
+                if (it.cardSig && !knownMap[cid].sig) knownMap[cid].sig = it.cardSig;
+                if (it.status !== 'deleted_owned') knownMap[cid].deleted = false;
+              }
             } else if (it.status === 'deleted_owned' && it.packName) {
               knownMap[`delname:${it.packName}`] = { sig: it.cardSig || '' };
             }
@@ -4575,7 +4636,8 @@
               source: ORG_SRC,
               channel: CHANNEL,
               type: 'READY',
-              knownMap: (document.getElementById('recheckAllChk') && document.getElementById('recheckAllChk').checked) ? {} : knownMap,
+              knownMap,
+              recheck: Boolean(document.getElementById('recheckAllChk') && document.getElementById('recheckAllChk').checked),
               lastScanCompleted: Boolean(state.lastScanCompleted),
               topAnchorIds: Array.isArray(state.topAnchorIds) ? state.topAnchorIds : [],
             }, e.origin);
@@ -4636,6 +4698,8 @@
             prependProgressLog(isDel ? `[삭제된 파일] ${label}` : `${label} (${d.items.length}개)`);
             saveState();
             scheduleRunRender();
+          } else if (d.quickOk) {
+            run.ok += 1;
           } else {
             run.fail += 1;
             const errMsg = d.error || '오류';

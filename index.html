@@ -193,17 +193,17 @@
 
     .search-clear {
       position: absolute;
-      right: 5px;
+      right: 4px;
       top: 50%;
       transform: translateY(-50%);
-      width: 22px;
-      height: 22px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       display: none;
       align-items: center;
       justify-content: center;
       color: var(--text-muted);
-      font-size: 14px;
+      font-size: 16px;
     }
     .search-clear.show { display: inline-flex; }
     .search-clear:hover { background: var(--hover); color: var(--text); }
@@ -277,13 +277,13 @@
       align-items: center;
       justify-content: center;
       gap: 4px;
-      height: 30px;
-      padding: 0 10px;
-      border-radius: 7px;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 8px;
       background: var(--danger-bg);
       border: 1px solid var(--danger-bd);
       color: var(--danger);
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
       white-space: nowrap;
       transition: background 0.14s, color 0.14s;
@@ -295,13 +295,13 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 28px;
-      height: 28px;
-      border-radius: 7px;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
       background: var(--surface-soft);
       border: 1px solid var(--border);
       color: var(--text-sub);
-      font-size: 15px;
+      font-size: 17px;
       transition: background 0.14s, border-color 0.14s, color 0.14s;
     }
     .icon-btn:hover { background: var(--hover); border-color: var(--accent); color: var(--text); }
@@ -322,13 +322,13 @@
     }
 
     .theme-select, .select-box {
-      height: 30px;
-      padding: 0 8px;
-      border-radius: 7px;
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text-sub);
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 600;
       outline: none;
       cursor: pointer;
@@ -387,30 +387,34 @@
     }
 
     .cb-col {
-      width: 24px;
-      height: 24px;
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
       flex-shrink: 0;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      cursor: pointer;
+      transition: background 0.12s;
     }
+    .cb-col:hover { background: var(--hover); }
 
     .csp-cb {
-      width: 15px;
-      height: 15px;
+      width: 20px;
+      height: 20px;
       accent-color: #10b981;
       cursor: pointer;
       margin: 0;
     }
     .csp-cb:disabled { opacity: 0.4; cursor: not-allowed; }
 
-    .chip-group { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+    .chip-group { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
 
     .filter-chip {
-      height: 26px;
-      padding: 0 9px;
+      height: 32px;
+      padding: 0 12px;
       border-radius: 999px;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       border: 1px solid var(--border);
       background: var(--surface-soft);
@@ -443,14 +447,14 @@
     .pagination-bar.is-top { padding-top: 0; padding-bottom: 10px; }
     .pagination-bar.is-bottom { padding-top: 14px; }
     .page-btn {
-      min-width: 30px;
-      height: 28px;
-      padding: 0 8px;
-      border-radius: 7px;
+      min-width: 36px;
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text-sub);
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 700;
       transition: background 0.12s, border-color 0.12s;
     }
@@ -602,9 +606,9 @@
     .pack-group.is-collapsed .pack-grid { display: none; }
 
     .pack-toggle-btn {
-      width: 26px;
-      height: 26px;
-      border-radius: 6px;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -811,29 +815,30 @@
       position: absolute;
       top: 6px;
       left: 6px;
-      width: 22px;
-      height: 22px;
-      border-radius: 5px;
-      background: rgba(255, 255, 255, 0.88);
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.9);
       border: 1.5px solid rgba(100, 116, 139, 0.55);
       display: flex;
       align-items: center;
       justify-content: center;
+      cursor: pointer;
     }
     [data-theme="dark"] .card-cb-wrap {
-      background: rgba(15, 23, 42, 0.78);
+      background: rgba(15, 23, 42, 0.8);
       border-color: rgba(203, 213, 225, 0.55);
     }
-    .card-cb-wrap .csp-cb { width: 13px; height: 13px; }
+    .card-cb-wrap .csp-cb { width: 18px; height: 18px; }
 
     .card-more-btn {
       position: absolute;
       top: 6px;
       right: 6px;
-      width: 22px;
-      height: 22px;
-      border-radius: 5px;
-      background: rgba(255, 255, 255, 0.88);
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.9);
       border: 1px solid rgba(100, 116, 139, 0.45);
       color: #334155;
       display: inline-flex;
@@ -865,13 +870,13 @@
       justify-content: flex-start;
     }
     .mini-del-btn {
-      height: 22px;
-      padding: 0 7px;
-      border-radius: 5px;
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 6px;
       border: 1px solid var(--danger-bd);
       background: var(--danger-bg);
       color: var(--danger);
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 700;
     }
     .mini-del-btn:hover { background: var(--danger); color: #fff; border-color: var(--danger); }
@@ -1006,15 +1011,16 @@
       font-size: 12.5px;
       outline: none;
     }
+    .input { min-height: 36px; }
     .modal select {
-      width: fit-content;
-      min-width: 118px;
+      width: 100%;
+      min-width: 0;
       max-width: 100%;
-      height: 29px;
-      min-height: 29px;
-      padding: 3px 8px;
-      font-size: 11.5px;
-      border-radius: 7px;
+      height: 36px;
+      min-height: 36px;
+      padding: 6px 10px;
+      font-size: 12.5px;
+      border-radius: 8px;
       background: var(--surface);
     }
     .modal .speed-select {
@@ -1035,16 +1041,16 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      width: fit-content;
-      min-width: 118px;
-      max-width: 196px;
-      height: 29px;
-      padding: 0 24px 0 9px;
-      border-radius: 7px;
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      height: 36px;
+      padding: 0 30px 0 10px;
+      border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 600;
       text-align: left;
       cursor: pointer;
@@ -1060,7 +1066,7 @@
     .cselect-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
     .cselect-arrow {
       position: absolute;
-      right: 7px;
+      right: 10px;
       top: 50%;
       transform: translateY(-50%);
       color: var(--text-muted);
@@ -1088,9 +1094,9 @@
       display: flex;
       align-items: center;
       gap: 4px;
-      padding: 5px 8px;
+      padding: 6px 9px;
       border-radius: 6px;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 500;
       line-height: 1.35;
       color: var(--text);
@@ -1356,9 +1362,9 @@
     .progress-pill.show { display: inline-flex; }
     .progress-pill-text { cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 210px; }
     .progress-pill-btn {
-      padding: 2px 8px;
+      padding: 5px 11px;
       border-radius: 999px;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       border: 1px solid var(--border);
       background: var(--surface-soft);
@@ -1406,7 +1412,8 @@
 
     /* 반응형 */
     @media (max-width: 680px) {
-      .logo-text, .btn-text { display: none; }
+      .logo-text { font-size: 12.5px; }
+      .btn-text { display: none; }
       .form-row, .backup-grid { grid-template-columns: 1fr; }
       .pack-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
       .single-grid { grid-template-columns: repeat(auto-fill, minmax(146px, 1fr)); gap: 10px; }
@@ -1423,7 +1430,6 @@
     <header class="header">
       <div class="header-left">
         <div class="logo">
-          <span class="logo-badge">CSP</span>
           <span class="logo-text">클립스튜디오 소재 정리함</span>
         </div>
       </div>
@@ -1468,9 +1474,9 @@
             <input id="selectAllCb" class="csp-cb" type="checkbox" title="현재 페이지 전체 선택 / 해제" />
           </div>
           <label for="selectAllCb" class="ctrl-label">전체 선택</label>
-          <button id="uncheckAllBtn" class="secondary-btn" type="button" style="height:28px;font-size:11px;" disabled>선택 해제</button>
-          <button id="deleteCheckedBtn" class="danger-btn" type="button" style="height:28px;font-size:11px;">체크 항목 삭제</button>
-          <button id="toggleAllPacksBtn" class="secondary-btn" type="button" style="height:28px;font-size:11px;display:none;">전체 접기</button>
+          <button id="uncheckAllBtn" class="secondary-btn" type="button" style="height:34px;font-size:12px;padding:0 11px;" disabled>선택 해제</button>
+          <button id="deleteCheckedBtn" class="danger-btn" type="button" style="height:34px;font-size:12px;padding:0 11px;">체크 항목 삭제</button>
+          <button id="toggleAllPacksBtn" class="secondary-btn" type="button" style="height:34px;font-size:12px;padding:0 11px;display:none;">전체 접기</button>
           <span id="doneCounter" class="ctrl-count">완료 0 / 0</span>
         </div>
 
@@ -1528,7 +1534,7 @@
             <label for="editThumbUrl">개별 썸네일 (주소 / 파일 업로드 / Ctrl+V)</label>
             <input id="editThumbUrl" class="input" type="text" placeholder="이미지 주소를 입력하거나 Ctrl+V로 붙여넣으십시오." />
             <div style="display:flex;gap:8px;align-items:center;margin-top:2px;">
-              <label class="secondary-btn" style="height:26px;font-size:11px;cursor:pointer;">
+              <label class="secondary-btn" style="height:32px;font-size:12px;cursor:pointer;">
                 파일 업로드
                 <input id="editThumbFile" type="file" accept="image/*" style="display:none;" />
               </label>
@@ -1590,7 +1596,7 @@
             </select>
           </div>
           <div class="field" style="justify-content:flex-end;">
-            <label style="display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-weight:700;height:29px;">
+            <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-weight:700;height:36px;">
               <input id="editDone" class="csp-cb" type="checkbox" />
               <span>정리 완료</span>
             </label>
@@ -1600,8 +1606,8 @@
       <div class="modal-foot">
         <button id="editDeleteBtn" class="danger-btn" type="button">삭제</button>
         <div style="display:flex;gap:8px;">
-          <button class="secondary-btn" type="button" data-close="editModal" style="height:30px;">취소</button>
-          <button class="primary-btn" type="submit" form="editForm" style="height:30px;">저장</button>
+          <button class="secondary-btn" type="button" data-close="editModal" style="height:34px;">취소</button>
+          <button class="primary-btn" type="submit" form="editForm" style="height:34px;">저장</button>
         </div>
       </div>
     </div>
@@ -1622,7 +1628,7 @@
             <label for="packEditThumbUrl">소재집 대표 썸네일</label>
             <input id="packEditThumbUrl" class="input" type="text" placeholder="대표 이미지 주소를 입력하십시오." />
             <div style="display:flex;gap:8px;align-items:center;margin-top:2px;">
-              <label class="secondary-btn" style="height:26px;font-size:11px;cursor:pointer;">
+              <label class="secondary-btn" style="height:32px;font-size:12px;cursor:pointer;">
                 파일 업로드
                 <input id="packEditThumbFile" type="file" accept="image/*" style="display:none;" />
               </label>
@@ -1692,8 +1698,8 @@
       <div class="modal-foot">
         <button id="packEditDeleteBtn" class="danger-btn" type="button">소재집 삭제</button>
         <div style="display:flex;gap:8px;">
-          <button class="secondary-btn" type="button" data-close="packEditModal" style="height:30px;">취소</button>
-          <button class="primary-btn" type="submit" form="packEditForm" style="height:30px;">일괄 적용</button>
+          <button class="secondary-btn" type="button" data-close="packEditModal" style="height:34px;">취소</button>
+          <button class="primary-btn" type="submit" form="packEditForm" style="height:34px;">일괄 적용</button>
         </div>
       </div>
     </div>
@@ -1714,25 +1720,19 @@
 
       <!-- 탭 1: 사용 방법 -->
       <div id="tab-script" class="modal-body">
-        <div class="warn-callout">
-          클립스튜디오 화면 우측 하단에 <strong>[G 독립판]</strong>이 뜬다면 아직 <strong>예전 북마크</strong>가 실행된 것입니다.<br />
-          1) 북마크바의 기존 북마크를 <strong>모두 삭제</strong>하십시오.<br />
-          2) 반드시 <strong>배포된 실제 웹 주소(GitHub Pages 등)</strong>에서 아래 <strong>[클튜 소재 추출 v5]</strong>를 새로 등록하십시오. (미리보기 창에서 복사하면 연결되지 않습니다.)
-        </div>
-
         <div class="sync-step">
           <span class="step-badge"><span class="step-num">1</span>북마크바 등록</span>
           <p class="step-desc"><span class="kbd">Ctrl</span>+<span class="kbd">Shift</span>+<span class="kbd">B</span>(맥 <span class="kbd">Cmd</span>+<span class="kbd">Shift</span>+<span class="kbd">B</span>)로 북마크바를 연 뒤 아래 버튼을 끌어다 놓습니다.</p>
           <div class="bookmarklet-bar">
-            <a id="bookmarkletLink" class="bookmarklet-btn" href="#" draggable="true">클튜 소재 추출 v5</a>
+            <a id="bookmarkletLink" class="bookmarklet-btn" href="#" draggable="true">클립스튜디오 소재 정리함</a>
           </div>
         </div>
 
         <div class="sync-step">
           <span class="step-badge"><span class="step-num">2</span>북마클릿 코드 복사</span>
-          <p class="step-desc">코드를 복사한 뒤 북마크바의 <strong>[클튜 소재 추출 v5] 우클릭</strong> → 수정 → URL 칸에 붙여넣고 저장합니다.</p>
+          <p class="step-desc">코드를 복사한 뒤 북마크바의 <strong>[클립스튜디오 소재 정리함] 우클릭</strong> → 수정 → URL 칸에 붙여넣고 저장합니다.</p>
           <div>
-            <button id="copyBookmarkletBtn" class="primary-btn" type="button" style="height:32px;">북마클릿 코드 복사</button>
+            <button id="copyBookmarkletBtn" class="primary-btn" type="button" style="height:34px;">북마클릿 코드 복사</button>
           </div>
           <div id="bookmarkletTargetHint" class="field-hint"></div>
         </div>
@@ -1741,13 +1741,13 @@
           <span class="step-badge"><span class="step-num">3</span>클립스튜디오 웹 [내 다운로드] 접속</span>
           <p class="step-desc">아래 버튼으로 클립스튜디오 다운로드 페이지를 열고 로그인합니다.</p>
           <div>
-            <a class="secondary-btn" href="https://assets.clip-studio.com/ko-kr/download-list" target="_blank" rel="noopener noreferrer" style="height:32px;">내 다운로드 페이지 열기 ↗</a>
+            <a class="secondary-btn" href="https://assets.clip-studio.com/ko-kr/download-list" target="_blank" rel="noopener noreferrer" style="height:34px;">내 다운로드 페이지 열기 ↗</a>
           </div>
         </div>
 
         <div class="sync-step">
           <span class="step-badge"><span class="step-num">4</span>프로그램 실행</span>
-          <p class="step-desc">[내 다운로드] 화면에서 북마크바의 <strong>[클튜 소재 추출 v5]</strong>를 클릭합니다.</p>
+          <p class="step-desc">[내 다운로드] 화면에서 북마크바의 <strong>[클립스튜디오 소재 정리함]</strong>을 클릭합니다.</p>
         </div>
 
         <div class="sync-step">
@@ -1791,7 +1791,8 @@
           <div class="form-row">
             <div class="field">
               <label for="myCspVersionInput">내 클립스튜디오 버전</label>
-              <input id="myCspVersionInput" class="input" type="text" placeholder="예: 2.0 또는 3.1" />
+              <input id="myCspVersionInput" class="input" type="text" placeholder="예: 2.0 또는 3.1" autocomplete="off" />
+              <div id="myCspVersionDetected" class="field-hint" style="font-weight:700;"></div>
             </div>
             <div class="field">
               <label for="myCspColorPicker">강조 색상</label>
@@ -1803,9 +1804,15 @@
                   <button type="button" class="color-preset" data-color="#0ea5e9" style="background:#0ea5e9;" title="파랑"></button>
                   <button type="button" class="color-preset" data-color="#10b981" style="background:#10b981;" title="초록"></button>
                 </div>
-                <input id="myCspColorPicker" type="color" value="#ef4444" style="width:32px;height:26px;border:1px solid var(--border);border-radius:6px;background:var(--surface);cursor:pointer;padding:1px;" />
+                <input id="myCspColorPicker" type="color" value="#ef4444" style="width:36px;height:30px;border:1px solid var(--border);border-radius:6px;background:var(--surface);cursor:pointer;padding:1px;" />
               </div>
             </div>
+          </div>
+          <div style="padding:9px 11px;border-radius:8px;background:var(--surface);border:1px solid var(--border-subtle);font-size:11.5px;color:var(--text-sub);line-height:1.55;">
+            <strong>내 클립스튜디오 버전 확인 방법</strong><br />
+            · Windows: 상단 메뉴 <strong>[도움말]</strong> → <strong>[버전 정보]</strong><br />
+            · macOS: 상단 메뉴 <strong>[CLIP STUDIO PAINT]</strong> → <strong>[버전 정보]</strong><br />
+            · 태블릿/모바일: 왼쪽 위 <strong>[메뉴(≡)]</strong> → <strong>[버전 정보]</strong>
           </div>
           <div id="myCspPreviewBox" class="ver-preview-card">
             <div class="ver-preview-thumb">예시</div>
@@ -1843,15 +1850,15 @@
               <input id="manualCspTypeCustom" class="input" type="text" placeholder="직접 분류를 입력하십시오." style="display:none;" />
             </div>
             <div class="field">
-              <label for="manualCspVersion">호환 버전 (선택)</label>
-              <input id="manualCspVersion" class="input" type="text" placeholder="예: 2.2 또는 4.1" />
+              <label for="manualFolderSelect">정리 분류 폴더</label>
+              <select id="manualFolderSelect"></select>
             </div>
           </div>
 
           <div class="form-row">
             <div class="field">
-              <label for="manualFolderSelect">정리 분류 폴더</label>
-              <select id="manualFolderSelect"></select>
+              <label for="manualCspVersion">호환 버전 (선택)</label>
+              <input id="manualCspVersion" class="input" type="text" placeholder="예: 2.2 또는 4.1" />
             </div>
             <div class="field">
               <label for="manualStatus">보유 상태</label>
@@ -1947,15 +1954,15 @@
   <div id="progressBox" class="progress-box" role="region" aria-label="수집 진행 현황">
     <div class="progress-head">
       <strong id="progressTitle" class="progress-title" aria-live="polite">수집 준비 중입니다.</strong>
-      <button id="progressCloseBtn" class="icon-btn" type="button" style="width:24px;height:24px;" title="창 닫기">×</button>
+      <button id="progressCloseBtn" class="icon-btn" type="button" style="width:30px;height:30px;" title="창 닫기">×</button>
     </div>
     <progress id="progressBar" class="progress-bar" value="0" max="1"></progress>
     <div id="progressStats" class="progress-stats">경과 0.0초 · 0.0개/초 · 요청 0건 · 재시도 0</div>
     <div class="progress-actions">
       <button id="progressStopBtn" class="danger-btn" type="button">수집중지</button>
-      <button id="progressPauseBtn" class="secondary-btn" type="button" style="height:30px;font-size:11.5px;">일시중지</button>
-      <button id="progressHideBtn" class="secondary-btn" type="button" style="height:30px;font-size:11.5px;">숨기기</button>
-      <button id="progressDoneCloseBtn" class="primary-btn" type="button" style="height:30px;font-size:11.5px;display:none;">닫기</button>
+      <button id="progressPauseBtn" class="secondary-btn" type="button" style="height:34px;font-size:12px;">일시중지</button>
+      <button id="progressHideBtn" class="secondary-btn" type="button" style="height:34px;font-size:12px;">숨기기</button>
+      <button id="progressDoneCloseBtn" class="primary-btn" type="button" style="height:34px;font-size:12px;display:none;">닫기</button>
     </div>
     <div id="progressNote" class="progress-note">이 창을 숨겨도 수집은 계속 됩니다. 이 탭을 닫을 시에도 수집이 멈춥니다.</div>
     <div id="progressLog" class="progress-log"></div>
@@ -2646,7 +2653,7 @@
       const getGroupKey = (item) => {
         const cid = String(item.contentId || '').replace(/\D+/g, '');
         if (cid) return `cid:${cid}`;
-        return `name:${String(item.packName || '').trim().toLowerCase()}`;
+        return `name:${String(item.packName || '').replace(/\s+/g, ' ').trim().toLowerCase()}`;
       };
 
       const getGroupItems = (gKey) => state.items.filter((x) => getGroupKey(x) === gKey);
@@ -2810,7 +2817,7 @@
         menu.style.visibility = 'hidden';
         menu.style.display = 'flex';
         const rect = entry.btn.getBoundingClientRect();
-        const menuW = Math.min(220, Math.max(rect.width, 152));
+        const menuW = Math.min(280, Math.max(rect.width, 168));
         menu.style.width = `${menuW}px`;
         const maxH = 196;
         const spaceBelow = window.innerHeight - rect.bottom - 10;
@@ -2961,13 +2968,13 @@
           hud.style.cssText = 'position:fixed;right:14px;bottom:14px;z-index:2147483647;width:min(350px,calc(100vw - 28px));padding:12px 14px;border-radius:12px;background:#0f172a;color:#f1f5f9;border:1px solid #334155;box-shadow:0 14px 36px rgba(0,0,0,0.45);font-family:sans-serif;font-size:12px;line-height:1.45;';
           hud.innerHTML = [
             '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">',
-            '<strong id="cv5-t" style="font-size:13px;">[클튜 정리함 v5] 연결 중...</strong>',
-            '<button id="cv5-x" type="button" style="width:24px;height:24px;border-radius:6px;border:1px solid #475569;background:#1e293b;color:#cbd5e1;cursor:pointer;font-size:14px;">×</button>',
+            '<strong id="cv5-t" style="font-size:13px;">[클립스튜디오 소재 정리함] 연결 중...</strong>',
+            '<button id="cv5-x" type="button" style="width:28px;height:28px;border-radius:6px;border:1px solid #475569;background:#1e293b;color:#cbd5e1;cursor:pointer;font-size:16px;">×</button>',
             '</div>',
             '<div id="cv5-m" style="color:#cbd5e1;font-size:11.5px;margin-bottom:8px;">정리함 탭과 연결을 확인하고 있습니다.</div>',
             '<div style="display:flex;gap:6px;flex-wrap:wrap;">',
-            '<button id="cv5-stop" type="button" style="padding:5px 10px;border-radius:7px;border:1px solid #ef4444;background:#7f1d1d;color:#fee2e2;font-weight:700;font-size:11.5px;cursor:pointer;">수집중지</button>',
-            '<button id="cv5-dl" type="button" style="display:none;padding:5px 10px;border-radius:7px;border:1px solid #0ea5e9;background:#0284c7;color:#fff;font-weight:700;font-size:11.5px;cursor:pointer;">추출 파일 내려받기</button>',
+            '<button id="cv5-stop" type="button" style="padding:6px 12px;border-radius:7px;border:1px solid #ef4444;background:#7f1d1d;color:#fee2e2;font-weight:700;font-size:12px;cursor:pointer;">수집중지</button>',
+            '<button id="cv5-dl" type="button" style="display:none;padding:6px 12px;border-radius:7px;border:1px solid #0ea5e9;background:#0284c7;color:#fff;font-weight:700;font-size:12px;cursor:pointer;">추출 파일 내려받기</button>',
             '</div>',
           ].join('');
           document.body.appendChild(hud);
@@ -2979,7 +2986,7 @@
               var u = URL.createObjectURL(blob);
               var a = document.createElement('a');
               a.href = u;
-              a.download = 'csp-extract-' + new Date().toISOString().slice(0, 10) + '.json';
+              a.download = '클립스튜디오 소재 정리함_추출_' + new Date().toISOString().slice(0, 10) + '.json';
               document.body.appendChild(a);
               a.click();
               document.body.removeChild(a);
@@ -3029,7 +3036,7 @@
         createHud();
 
         if (location.origin !== O) {
-          setHud('[클튜 정리함 v5] 실행 위치 오류', '클립스튜디오 ASSETS [내 다운로드] 또는 소재 상세 페이지에서 실행하십시오.', false);
+          setHud('[클립스튜디오 소재 정리함] 실행 위치 오류', '클립스튜디오 ASSETS [내 다운로드] 또는 소재 상세 페이지에서 실행하십시오.', false);
           return;
         }
 
@@ -3040,10 +3047,10 @@
             abortAll('remote_stop');
           } else if (e.data.type === 'PAUSE') {
             paused = true;
-            setHud('[클튜 정리함 v5] 일시중지됨', '정리함에서 [다시 시작]을 누르면 이어서 진행합니다.', false);
+            setHud('[클립스튜디오 소재 정리함] 일시중지됨', '정리함에서 [다시 시작]을 누르면 이어서 진행합니다.', false);
           } else if (e.data.type === 'RESUME') {
             paused = false;
-            setHud('[클튜 정리함 v5] 수집 진행 중', '중지된 지점부터 다시 수집합니다.', false);
+            setHud('[클립스튜디오 소재 정리함] 수집 진행 중', '중지된 지점부터 다시 수집합니다.', false);
           }
         }
         window.addEventListener('message', onOrgCmd);
@@ -3101,7 +3108,7 @@
 
         var fallbackMode = !connected;
         if (fallbackMode) {
-          setHud('[클튜 정리함 v5] 직접 연결 실패', '팝업이 차단되었거나 탭 응답이 없습니다. 계속 스캔하여 추출 파일 내려받기 버튼을 표시합니다.', false);
+          setHud('[클립스튜디오 소재 정리함] 직접 연결 실패', '팝업이 차단되었거나 탭 응답이 없습니다. 계속 스캔하여 추출 파일 내려받기 버튼을 표시합니다.', false);
         }
 
         var reqCount = 0;
@@ -3183,7 +3190,7 @@
           if (location.pathname.indexOf('/detail') !== -1 && curId) {
             orderedIds.push(curId);
           } else if (isDownloadList) {
-            setHud('[클튜 정리함 v5] 목록 스캔 중...', '다운로드 페이지 목록을 확인하고 있습니다.', false);
+            setHud('[클립스튜디오 소재 정리함] 목록 스캔 중...', '다운로드 페이지 목록을 확인하고 있습니다.', false);
             var baseUrl = new URL(location.href);
             baseUrl.searchParams.delete('page');
             var firstDoc = document;
@@ -3218,7 +3225,7 @@
                 try {
                   var d = await fetchDoc(u.href);
                   pageMap.set(num, extractCardsFromDoc(d));
-                  setHud('[클튜 정리함 v5] 목록 스캔 중...', '페이지 ' + pageMap.size + ' / ' + maxPage + ' 확인했습니다.', false);
+                  setHud('[클립스튜디오 소재 정리함] 목록 스캔 중...', '페이지 ' + pageMap.size + ' / ' + maxPage + ' 확인했습니다.', false);
                 } catch (e) {
                   if (stopLocked) return;
                 }
@@ -3255,7 +3262,7 @@
         }
 
         if (!orderedIds.length) {
-          setHud('[클튜 정리함 v5] 소재 없음', '로그인된 [내 다운로드] 또는 소재 상세 페이지에서 실행하십시오.', false);
+          setHud('[클립스튜디오 소재 정리함] 소재 없음', '로그인된 [내 다운로드] 또는 소재 상세 페이지에서 실행하십시오.', false);
           window.removeEventListener('message', onOrgCmd);
           return;
         }
@@ -3292,7 +3299,7 @@
         });
 
         if (!targets.length) {
-          setHud('[클튜 정리함 v5] 완료', '새 소재 또는 업데이트된 소재가 없습니다. (' + skippedCount + '개 건너뜀)', false);
+          setHud('[클립스튜디오 소재 정리함] 완료', '새 소재 또는 업데이트된 소재가 없습니다. (' + skippedCount + '개 건너뜀)', false);
           post({ type: 'DONE', reqCount: reqCount, retryCount: retryCount, elapsed: ((Date.now() - startTs) / 1000).toFixed(1), isFullScan: isDownloadList });
           window.removeEventListener('message', onOrgCmd);
           return;
@@ -3525,7 +3532,7 @@
             }
             var elapsed = ((Date.now() - startTs) / 1000).toFixed(1);
             setHud(
-              '[클튜 정리함 v5] 수집 중 ' + doneCount + ' / ' + targets.length,
+              '[클립스튜디오 소재 정리함] 수집 중 ' + doneCount + ' / ' + targets.length,
               '경과 ' + elapsed + '초 · 요청 ' + reqCount + '건 · 재시도 ' + retryCount,
               fallbackMode
             );
@@ -3539,9 +3546,9 @@
         if (!stopLocked) {
           var totalElapsed = ((Date.now() - startTs) / 1000).toFixed(1);
           if (fallbackMode) {
-            setHud('[클튜 정리함 v5] 추출 완료', collectedFallback.length + '개 항목을 추출했습니다. 아래 버튼으로 파일을 내려받으십시오.', true);
+            setHud('[클립스튜디오 소재 정리함] 추출 완료', collectedFallback.length + '개 항목을 추출했습니다. 아래 버튼으로 파일을 내려받으십시오.', true);
           } else {
-            setHud('[클튜 정리함 v5] 수집 완료', doneCount + '개 처리 · 경과 ' + totalElapsed + '초', false);
+            setHud('[클립스튜디오 소재 정리함] 수집 완료', doneCount + '개 처리 · 경과 ' + totalElapsed + '초', false);
             post({
               type: 'DONE',
               reqCount: reqCount,
@@ -4013,7 +4020,7 @@
         return `<div class="pagination-bar is-${pos}">${btns}</div>`;
       }
 
-      function renderPackHeaderHtml(g, packTypeCache) {
+      function renderPackHeaderHtml(g, packTypeCache, gIdx) {
         const packCspType = packTypeCache.get(g.key) || getPackCspType(g.key, g.items);
         const innerTypes = getPackInnerTypes(g.items);
         const packVer = getPackBestVersion(g.key, g.items);
@@ -4044,12 +4051,12 @@
             <div class="pack-header ${allDone ? 'is-done' : ''}" data-gkey="${esc(g.key)}" data-pack-name="${esc(g.packName)}">
               <div class="pack-header-left">
                 <button type="button" class="pack-toggle-btn" data-gkey="${esc(g.key)}" aria-expanded="${collapsed ? 'false' : 'true'}" title="${collapsed ? '소재집 펼치기' : '소재집 접기'}">
-                  <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+                  <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" />
                   </svg>
                 </button>
-                <div class="cb-col" data-stop="1">
-                  <input class="csp-cb pack-cb" type="checkbox" data-gkey="${esc(g.key)}" ${allDone ? 'checked' : ''} data-indet="${someDone && !allDone ? '1' : '0'}" title="이 소재집 전체 체크 / 해제" />
+                <div class="cb-col" data-stop="1" title="이 소재집 전체 체크 / 해제">
+                  <input class="csp-cb pack-cb" type="checkbox" data-gidx="${gIdx}" data-gkey="${esc(g.key)}" ${allDone ? 'checked' : ''} data-indet="${someDone && !allDone ? '1' : '0'}" title="이 소재집 전체 체크 / 해제" />
                 </div>
                 <div class="pack-thumb"><img src="${esc(packThumb)}" referrerpolicy="no-referrer" loading="lazy" alt="" /></div>
                 <div class="pack-meta">
@@ -4064,11 +4071,11 @@
               </div>
               <div class="pack-header-actions" data-stop="1">
                 <button type="button" class="icon-btn pack-edit-btn" data-gkey="${esc(g.key)}" title="소재집 묶음 편집">
-                  <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <svg width="17" height="17" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <circle cx="5" cy="12" r="2" /><circle cx="12" cy="12" r="2" /><circle cx="19" cy="12" r="2" />
                   </svg>
                 </button>
-                <button type="button" class="danger-btn pack-del-btn" data-gkey="${esc(g.key)}" style="height:28px;font-size:11px;">소재집 삭제</button>
+                <button type="button" class="danger-btn pack-del-btn" data-gkey="${esc(g.key)}" style="height:34px;font-size:12px;padding:0 12px;">소재집 삭제</button>
               </div>
             </div>
           `,
@@ -4110,9 +4117,9 @@
               ${renderRecHtml(it)}
             </div>
             <div class="row-actions" data-stop="1">
-              <button type="button" class="mini-del-btn" data-del-id="${esc(it.id)}" style="height:26px;">삭제</button>
+              <button type="button" class="mini-del-btn" data-del-id="${esc(it.id)}" style="height:32px;">삭제</button>
               <button type="button" class="icon-btn" data-edit-id="${esc(it.id)}" title="소재 편집">
-                <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <svg width="17" height="17" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <circle cx="5" cy="12" r="2" /><circle cx="12" cy="12" r="2" /><circle cx="19" cy="12" r="2" />
                 </svg>
               </button>
@@ -4133,11 +4140,11 @@
           <div class="asset-card ${it.done ? 'is-done' : ''} ${incompat ? 'is-incompat' : ''}" id="item-${esc(it.id)}" data-copy-id="${esc(it.id)}" title="클릭하면 이름을 복사합니다.">
             <div class="card-thumb-wrap">
               <img src="${esc(thumb)}" referrerpolicy="no-referrer" loading="lazy" alt="" />
-              <div class="card-cb-wrap" data-stop="1">
+              <div class="card-cb-wrap" data-stop="1" title="정리 완료">
                 <input class="csp-cb item-cb" type="checkbox" data-done-id="${esc(it.id)}" ${it.done ? 'checked' : ''} title="정리 완료" />
               </div>
               <button type="button" class="card-more-btn" data-edit-id="${esc(it.id)}" data-stop="1" title="소재 편집">
-                <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <circle cx="5" cy="12" r="2" /><circle cx="12" cy="12" r="2" /><circle cx="19" cy="12" r="2" />
                 </svg>
               </button>
@@ -4158,7 +4165,7 @@
         `;
       }
 
-      function renderListSections(groups, packTypeCache) {
+      function renderListSections(groups, packTypeCache, renderedPackGroups) {
         const sections = [];
         let singles = [];
         const flushSingles = () => {
@@ -4173,7 +4180,9 @@
             continue;
           }
           flushSingles();
-          const { packThumb, collapsed, headerHtml } = renderPackHeaderHtml(g, packTypeCache);
+          const gIdx = renderedPackGroups.length;
+          renderedPackGroups.push({ key: g.key, items: g.items });
+          const { packThumb, collapsed, headerHtml } = renderPackHeaderHtml(g, packTypeCache, gIdx);
           sections.push(`
             <section class="pack-group ${collapsed ? 'is-collapsed' : ''}" data-gkey="${esc(g.key)}">
               ${headerHtml}
@@ -4185,7 +4194,7 @@
         return `<div class="list-sections">${sections.join('')}</div>`;
       }
 
-      function renderCardSections(groups, packTypeCache) {
+      function renderCardSections(groups, packTypeCache, renderedPackGroups) {
         const sections = [];
         let singles = [];
         const flushSingles = () => {
@@ -4200,7 +4209,9 @@
             continue;
           }
           flushSingles();
-          const { packThumb, packVer, innerTypes, collapsed, headerHtml } = renderPackHeaderHtml(g, packTypeCache);
+          const gIdx = renderedPackGroups.length;
+          renderedPackGroups.push({ key: g.key, items: g.items });
+          const { packThumb, packVer, innerTypes, collapsed, headerHtml } = renderPackHeaderHtml(g, packTypeCache, gIdx);
           const mixedTypes = innerTypes.length >= 2;
           const subCards = g.items.map((it) => {
             const incompat = isItemIncompatible(it);
@@ -4216,11 +4227,11 @@
               <div class="asset-card ${it.done ? 'is-done' : ''} ${incompat ? 'is-incompat' : ''}" id="item-${esc(it.id)}" data-copy-id="${esc(it.id)}" title="클릭하면 이름을 복사합니다.">
                 <div class="card-thumb-wrap">
                   <img src="${esc(thumb)}" referrerpolicy="no-referrer" loading="lazy" alt="" />
-                  <div class="card-cb-wrap" data-stop="1">
+                  <div class="card-cb-wrap" data-stop="1" title="정리 완료">
                     <input class="csp-cb item-cb" type="checkbox" data-done-id="${esc(it.id)}" ${it.done ? 'checked' : ''} title="정리 완료" />
                   </div>
                   <button type="button" class="card-more-btn" data-edit-id="${esc(it.id)}" data-stop="1" title="소재 편집">
-                    <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                       <circle cx="5" cy="12" r="2" /><circle cx="12" cy="12" r="2" /><circle cx="19" cy="12" r="2" />
                     </svg>
                   </button>
@@ -4299,6 +4310,7 @@
         }
 
         const scroll = document.getElementById('assetScroll');
+        const prevScrollTop = scroll.scrollTop;
         if (!pageItems.length) {
           const isTotallyEmpty = state.items.length === 0;
           scroll.innerHTML = `
@@ -4315,16 +4327,17 @@
 
         const groups = groupItemsInOrder(pageItems);
         const packTypeCache = new Map();
+        const renderedPackGroups = [];
         groups.forEach((g) => packTypeCache.set(g.key, getPackCspType(g.key, g.items)));
 
         const topPager = buildPaginationHtml(total, ui.page, state.pageSize, 'top');
         const bottomPager = buildPaginationHtml(total, ui.page, state.pageSize, 'bottom');
         const bodyHtml = state.viewMode === 'card'
-          ? renderCardSections(groups, packTypeCache)
-          : renderListSections(groups, packTypeCache);
+          ? renderCardSections(groups, packTypeCache, renderedPackGroups)
+          : renderListSections(groups, packTypeCache, renderedPackGroups);
 
         scroll.innerHTML = topPager + bodyHtml + bottomPager;
-
+        scroll.scrollTop = prevScrollTop;
         scroll.querySelectorAll('img').forEach((img) => {
           img.onerror = () => {
             img.onerror = null;
@@ -4372,10 +4385,29 @@
           el.addEventListener('click', (e) => e.stopPropagation());
         });
 
+        // 체크박스 영역 어디를 눌러도 체크/해제가 확실히 동작하도록 연결
+        scroll.querySelectorAll('.cb-col, .card-cb-wrap').forEach((wrap) => {
+          wrap.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const cb = wrap.querySelector('input[type="checkbox"]');
+            if (cb && e.target !== cb && !cb.disabled) {
+              cb.click();
+            }
+          });
+        });
+
         scroll.querySelectorAll('.pack-cb').forEach((cb) => {
           cb.addEventListener('change', () => {
-            const gKey = cb.dataset.gkey;
-            getGroupItems(gKey).forEach((x) => { x.done = cb.checked; });
+            const gIdx = Number(cb.dataset.gidx);
+            const gEntry = renderedPackGroups[gIdx];
+            const gKey = gEntry ? gEntry.key : cb.dataset.gkey;
+            const visibleItems = gEntry ? gEntry.items : [];
+            const idSet = new Set(visibleItems.map((x) => x.id));
+            const allGroupItems = state.items.filter((x) => idSet.has(x.id) || (gKey && getGroupKey(x) === gKey));
+            if (!allGroupItems.length) return;
+            const basis = visibleItems.length ? visibleItems : allGroupItems;
+            const nextDone = !basis.every((x) => x.done);
+            allGroupItems.forEach((x) => { x.done = nextDone; });
             saveState();
             renderAll();
           });
@@ -4546,24 +4578,41 @@
       }
 
       function switchSyncTab(tab) {
+        closeCSelectMenu();
         document.querySelectorAll('#syncModal .tab-btn').forEach((b) => {
           b.classList.toggle('active', b.dataset.tab === tab);
         });
-        ['script', 'manual', 'backup'].forEach((name) => {
-          const el = document.getElementById(`tab-${name}`);
-          if (el) el.style.display = name === tab ? 'flex' : 'none';
+        ['script', 'manual', 'backup'].forEach((t) => {
+          const el = document.getElementById(`tab-${t}`);
+          if (el) el.style.display = t === tab ? 'flex' : 'none';
         });
       }
 
-      function refreshMyCspUI() {
+      function refreshMyCspUI(opts = {}) {
         const cb = document.getElementById('myCspHighlightCb');
         const inp = document.getElementById('myCspVersionInput');
         const picker = document.getElementById('myCspColorPicker');
         const box = document.getElementById('myCspPreviewBox');
         const stBadge = document.getElementById('myCspPreviewStatus');
+        const detected = document.getElementById('myCspVersionDetected');
         cb.checked = state.myCspHighlight !== false;
-        inp.value = state.myCspVersion || '';
+        if (!opts.skipVersionInput) {
+          inp.value = state.myCspVersion || '';
+        }
         picker.value = state.myCspColor || '#ef4444';
+        if (detected) {
+          const raw = inp.value.trim();
+          if (state.myCspVersion) {
+            detected.textContent = `적용된 기준 버전: Ver.${state.myCspVersion} (이보다 높은 버전 요구 소재 강조)`;
+            detected.style.color = 'var(--accent)';
+          } else if (raw) {
+            detected.textContent = '예: 2.0, 3.1, 4.0.2 처럼 소수점까지 입력하십시오.';
+            detected.style.color = 'var(--danger)';
+          } else {
+            detected.textContent = '버전을 입력하지 않으면 자동 비교 강조가 꺼집니다.';
+            detected.style.color = 'var(--text-muted)';
+          }
+        }
         document.querySelectorAll('#myCspColorPresets .color-preset').forEach((b) => {
           b.classList.toggle('active', b.dataset.color.toLowerCase() === (state.myCspColor || '').toLowerCase());
         });
@@ -4805,6 +4854,13 @@
         } catch (e) {}
 
         // 컨트롤 바
+        const selectAllWrap = document.querySelector('.control-bar .cb-col');
+        if (selectAllWrap) {
+          selectAllWrap.addEventListener('click', (e) => {
+            const cb = selectAllWrap.querySelector('#selectAllCb');
+            if (cb && e.target !== cb && !cb.disabled) cb.click();
+          });
+        }
         document.getElementById('selectAllCb').onchange = (e) => {
           const filtered = getFilteredItems();
           const pageItems = filtered.slice((ui.page - 1) * state.pageSize, ui.page * state.pageSize);
@@ -4961,26 +5017,34 @@
         // 내 클립스튜디오 버전 설정
         document.getElementById('myCspHighlightCb').onchange = (e) => {
           state.myCspHighlight = e.target.checked;
-          refreshMyCspUI();
+          refreshMyCspUI({ skipVersionInput: true });
           saveState();
           renderAll();
         };
         document.getElementById('myCspVersionInput').addEventListener('input', (e) => {
           state.myCspVersion = normalizeCspVersion(e.target.value);
-          refreshMyCspUI();
+          refreshMyCspUI({ skipVersionInput: true });
           saveState();
           renderAll();
         });
+        document.getElementById('myCspVersionInput').addEventListener('blur', (e) => {
+          const norm = normalizeCspVersion(e.target.value);
+          if (norm) {
+            e.target.value = norm;
+            state.myCspVersion = norm;
+            refreshMyCspUI({ skipVersionInput: true });
+          }
+        });
         document.getElementById('myCspColorPicker').addEventListener('input', (e) => {
           state.myCspColor = e.target.value;
-          refreshMyCspUI();
+          refreshMyCspUI({ skipVersionInput: true });
           saveState();
           renderAll();
         });
         document.querySelectorAll('#myCspColorPresets .color-preset').forEach((btn) => {
           btn.onclick = () => {
             state.myCspColor = btn.dataset.color;
-            refreshMyCspUI();
+            refreshMyCspUI({ skipVersionInput: true });
             saveState();
             renderAll();
           };
@@ -5165,7 +5229,7 @@
             const u = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = u;
-            a.download = `csp-organizer-backup-${new Date().toISOString().slice(0, 10)}.json`;
+            a.download = `클립스튜디오 소재 정리함_백업_${new Date().toISOString().slice(0, 10)}.json`;
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);

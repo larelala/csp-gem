@@ -58,6 +58,9 @@
       --rec-main-bg: #dbeafe;
       --rec-main-bd: #60a5fa;
       --rec-main-tx: #1d4ed8;
+      --rec-manual-bg: #f1f5f9;
+      --rec-manual-bd: #cbd5e1;
+      --rec-manual-tx: #64748b;
       --shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
       --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
       --backdrop: rgba(15, 23, 42, 0.48);
@@ -92,6 +95,9 @@
       --rec-main-bg: rgba(30, 58, 138, 0.48);
       --rec-main-bd: #3b82f6;
       --rec-main-tx: #60a5fa;
+      --rec-manual-bg: rgba(148, 163, 184, 0.14);
+      --rec-manual-bd: rgba(148, 163, 184, 0.36);
+      --rec-manual-tx: #94a3b8;
       --shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
       --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.25);
       --backdrop: rgba(0, 0, 0, 0.65);
@@ -543,12 +549,13 @@
       font-size: 11px;
       font-weight: 600;
       color: var(--text-muted);
-      margin-left: 8px;
+      margin-left: 10px;
       white-space: nowrap;
     }
     .asset-card .manual-cat-hint {
       margin-left: 2px;
       font-size: 10px;
+      white-space: normal;
     }
     .count-pill {
       display: inline-flex;
@@ -601,191 +608,141 @@
       color: var(--text-sub);
       white-space: nowrap;
     }
+    .rec-manual {
+      display: inline-flex;
+      align-items: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 5px;
+      background: var(--rec-manual-bg);
+      border: 1px solid var(--rec-manual-bd);
+      color: var(--rec-manual-tx);
+      white-space: nowrap;
+    }
 
     /* =====================================================================
-       소재집 묶음 섹션 & 접기/펼치기 헤더 (부드러운 1px 구분선)
+       목록 보기 (개별 파일 간 공백 및 구분선 강화)
        ===================================================================== */
-    .list-sections, .card-sections {
+    .list-sections {
       display: flex;
       flex-direction: column;
       gap: 12px;
-      width: 100%;
     }
-
-    .pack-group {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .pack-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 9px 12px;
-      background: var(--surface-soft);
-      border-bottom: 1px solid var(--border-subtle);
-      cursor: pointer;
-    }
-    .pack-header.is-done { opacity: 0.72; }
-    .pack-group.is-collapsed .pack-header { border-bottom: none; }
-    .pack-group.is-collapsed .pack-list,
-    .pack-group.is-collapsed .pack-grid { display: none; }
-
-    .pack-toggle-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-sub);
-      flex-shrink: 0;
-      transition: background 0.14s, color 0.14s;
-    }
-    .pack-toggle-btn:hover { background: var(--hover); color: var(--text); }
-    .pack-toggle-btn svg { transition: transform 0.16s ease; }
-    .pack-group.is-collapsed .pack-toggle-btn svg { transform: rotate(-90deg); }
-
-    .pack-header-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-      flex: 1;
-    }
-    .pack-thumb {
-      width: 48px;
-      height: 48px;
-      border-radius: 8px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      flex-shrink: 0;
-    }
-    .pack-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
-
-    .pack-meta {
-      min-width: 0;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-    .pack-badges { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
-    .pack-title-line {
-      display: flex;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 4px 6px;
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--text);
-      line-height: 1.3;
-      word-break: break-word;
-    }
-    .pack-header.is-done .pack-title-text {
-      text-decoration: line-through;
-      text-decoration-color: rgba(16, 185, 129, 0.78);
-    }
-    .pack-sep { color: var(--text-muted); font-weight: 400; }
-    .pack-id {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
-    .pack-header-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    /* =====================================================================
-       목록형 (List View)
-       ===================================================================== */
     .single-list-wrap {
       display: flex;
       flex-direction: column;
       gap: 10px;
-      background: transparent;
-      border: none;
-      border-radius: 0;
-      overflow: visible;
-      box-shadow: none;
     }
-
     .list-row {
-      position: relative;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       padding: 10px 12px;
+      border-radius: 10px;
       background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      cursor: pointer;
-      transition: background 0.12s;
-      user-select: none;
-    }
-    .single-list-wrap > .list-row {
       border: 1px solid var(--border);
-      border-radius: 11px;
       box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: background 0.14s, border-color 0.14s, box-shadow 0.14s;
     }
-    .single-list-wrap > .list-row:last-child { border-bottom: 1px solid var(--border); }
-    .pack-list .list-row:last-child { border-bottom: none; }
-    .list-row:hover { background: var(--hover); }
-    .list-row.is-done { opacity: 0.72; }
-    .list-row.is-done .line-sub,
-    .list-row.is-done .pack-title {
-      text-decoration: line-through;
-      text-decoration-color: rgba(16, 185, 129, 0.78);
+    .list-row:hover {
+      background: var(--hover);
+      border-color: var(--accent);
     }
-    .list-row.is-sub { padding-left: 24px; }
-
+    .list-row.is-sub {
+      border: none;
+      border-top: 1px solid var(--border);
+      border-radius: 0;
+      box-shadow: none;
+      padding: 10px 12px 10px 26px;
+      background: var(--surface);
+    }
+    .list-row.is-sub:hover {
+      background: var(--hover);
+    }
+    .list-row.is-done {
+      opacity: 0.62;
+    }
+    .list-row.is-deleted {
+      background: var(--deleted-bg);
+      border-color: var(--deleted-bd);
+      box-shadow: inset 4px 0 0 var(--deleted-bd);
+    }
+    .list-row.is-deleted:hover {
+      background: var(--deleted-hover);
+      border-color: var(--deleted-bd);
+    }
+    .list-row.is-sub.is-deleted {
+      border-top: 1px solid var(--deleted-bd);
+    }
+    .list-row.is-incompat {
+      background: var(--incompat-bg);
+      border-color: var(--incompat-bd);
+      box-shadow: inset 4px 0 0 var(--incompat-bd);
+    }
+    .list-row.is-sub.is-incompat {
+      border-top: 1px solid var(--border);
+    }
     .list-thumb {
-      width: 68px;
-      height: 68px;
+      width: 66px;
+      height: 66px;
       border-radius: 8px;
       overflow: hidden;
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-subtle);
       background: var(--surface-soft);
       flex-shrink: 0;
     }
-    .list-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
-
+    .list-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
     .list-body {
       flex: 1;
       min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 4px;
     }
-    .line-csp { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; }
-    .line-pack {
+    .line-csp {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       flex-wrap: wrap;
-      gap: 3px 5px;
-      font-size: 11.5px;
-      color: var(--text-sub);
-      line-height: 1.3;
+      gap: 5px;
     }
-    .line-pack.single-bold .pack-title {
-      font-size: 13.5px;
-      font-weight: 800;
+    .line-pack {
+      font-size: 12.5px;
+      color: var(--text-sub);
+      line-height: 1.38;
+      word-break: break-word;
+    }
+    .line-pack.single-bold {
+      font-size: 13px;
+      font-weight: 700;
       color: var(--text);
+    }
+    .pack-title {
+      font-weight: 700;
+      color: var(--text);
+    }
+    .pack-sep {
+      margin: 0 4px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .pack-id {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
     }
     .line-sub {
-      font-size: 13.5px;
-      font-weight: 800;
+      font-size: 13px;
+      font-weight: 700;
       color: var(--text);
-      line-height: 1.3;
+      line-height: 1.38;
       word-break: break-word;
     }
     .row-actions {
@@ -794,45 +751,194 @@
       gap: 6px;
       flex-shrink: 0;
     }
+    .mini-del-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 7px;
+      border: 1px solid var(--danger-bd);
+      background: var(--danger-bg);
+      color: var(--danger);
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background 0.14s, color 0.14s;
+    }
+    .mini-del-btn:hover {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
 
     /* =====================================================================
-       카드형 (Card View) — 컴팩트 묶음 카드 & 넓은 단일 카드 간격
+       소재집 묶음 (목록 / 카드 공용)
        ===================================================================== */
-    .pack-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
-      gap: 10px;
-      padding: 10px 12px 12px;
+    .pack-group {
+      border-radius: 12px;
+      border: 1px solid var(--border);
       background: var(--surface);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
     }
-
-    .single-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(174px, 1fr));
-      gap: 14px;
+    .pack-group.is-deleted {
+      border-color: var(--deleted-bd);
+    }
+    .pack-group.is-collapsed .pack-list,
+    .pack-group.is-collapsed .pack-grid {
+      display: none;
+    }
+    .pack-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--surface-soft);
+      cursor: pointer;
+      transition: background 0.14s;
+    }
+    .pack-header:hover {
+      background: var(--hover);
+    }
+    .pack-header.is-done {
+      opacity: 0.68;
+    }
+    .pack-header.is-deleted {
+      background: var(--deleted-bg);
+      box-shadow: inset 4px 0 0 var(--deleted-bd);
+    }
+    .pack-header.is-deleted:hover {
+      background: var(--deleted-hover);
+    }
+    .pack-header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+    .pack-toggle-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-sub);
+      flex-shrink: 0;
+      transition: background 0.14s, color 0.14s;
+    }
+    .pack-toggle-btn:hover {
+      background: var(--hover);
+      color: var(--text);
+    }
+    .pack-toggle-btn svg {
+      transition: transform 0.16s ease;
+    }
+    .pack-group.is-collapsed .pack-toggle-btn svg {
+      transform: rotate(-90deg);
+    }
+    .pack-thumb {
+      width: 48px;
+      height: 48px;
+      border-radius: 7px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      flex-shrink: 0;
+    }
+    .pack-thumb img {
       width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
-
-    .asset-card {
-      position: relative;
+    .pack-meta {
       display: flex;
       flex-direction: column;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-      cursor: pointer;
-      user-select: none;
-      transition: border-color 0.14s, transform 0.14s;
+      gap: 3px;
+      min-width: 0;
+      flex: 1;
     }
-    .asset-card:hover { border-color: var(--accent); }
-    .asset-card.is-done { opacity: 0.72; }
-    .asset-card.is-done .line-sub,
-    .asset-card.is-done .pack-title {
-      text-decoration: line-through;
-      text-decoration-color: rgba(16, 185, 129, 0.78);
+    .pack-badges {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .pack-title-line {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px 6px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.35;
+    }
+    .pack-title-text {
+      word-break: break-word;
+    }
+    .pack-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .pack-list {
+      display: flex;
+      flex-direction: column;
+    }
+    .pack-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+      gap: 10px;
+      padding: 12px;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
     }
 
+    /* =====================================================================
+       카드 보기
+       ===================================================================== */
+    .card-sections {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .single-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
+      gap: 12px;
+    }
+    .asset-card {
+      display: flex;
+      flex-direction: column;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.14s, transform 0.14s, box-shadow 0.14s;
+    }
+    .asset-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .asset-card.is-done {
+      opacity: 0.62;
+    }
+    .asset-card.is-deleted {
+      background: var(--deleted-bg);
+      border-color: var(--deleted-bd);
+    }
+    .asset-card.is-incompat {
+      background: var(--incompat-bg);
+      border-color: var(--incompat-bd);
+    }
     .card-thumb-wrap {
       position: relative;
       width: 100%;
@@ -846,206 +952,167 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      pointer-events: none;
     }
-
-    /* 얇고 깔끔한 1.5px 테두리 체크박스 */
     .card-cb-wrap {
       position: absolute;
       top: 6px;
       left: 6px;
-      width: 30px;
-      height: 30px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.9);
-      border: 1.5px solid rgba(100, 116, 139, 0.55);
-      display: flex;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.56);
+      backdrop-filter: blur(4px);
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
     }
-    [data-theme="dark"] .card-cb-wrap {
-      background: rgba(15, 23, 42, 0.8);
-      border-color: rgba(203, 213, 225, 0.55);
-    }
-    .card-cb-wrap .csp-cb { width: 18px; height: 18px; }
-
     .card-more-btn {
       position: absolute;
       top: 6px;
       right: 6px;
-      width: 30px;
-      height: 30px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.9);
-      border: 1px solid rgba(100, 116, 139, 0.45);
-      color: #334155;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.56);
+      backdrop-filter: blur(4px);
+      color: #fff;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      transition: background 0.14s;
     }
-    [data-theme="dark"] .card-more-btn {
-      background: rgba(15, 23, 42, 0.78);
-      border-color: rgba(203, 213, 225, 0.4);
-      color: #e2e8f0;
+    .card-more-btn:hover {
+      background: rgba(15, 23, 42, 0.82);
     }
-    .card-more-btn:hover { border-color: var(--accent); color: var(--accent); }
-
     .card-body {
       flex: 1;
-      padding: 8px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 5px;
+      padding: 9px 10px 10px;
+      min-width: 0;
     }
-    .card-body .line-sub { font-size: 12px; line-height: 1.3; }
-    .card-body .line-pack { font-size: 11px; }
-    .card-body .line-pack.single-bold .pack-title { font-size: 12.5px; }
     .card-foot {
       margin-top: auto;
-      padding-top: 4px;
+      padding-top: 6px;
       display: flex;
-      align-items: center;
-      justify-content: flex-start;
-    }
-    .mini-del-btn {
-      height: 30px;
-      padding: 0 11px;
-      border-radius: 6px;
-      border: 1px solid var(--danger-bd);
-      background: var(--danger-bg);
-      color: var(--danger);
-      font-size: 12px;
-      font-weight: 700;
-    }
-    .mini-del-btn:hover { background: var(--danger); color: #fff; border-color: var(--danger); }
-
-    /* 비호환 강조 스타일 (동적 CSS 변수 주입) */
-    .is-incompat {
-      background: var(--incompat-bg, var(--surface)) !important;
-      box-shadow: inset 3px 0 0 var(--incompat-bd, var(--danger));
-    }
-    .single-list-wrap > .list-row.is-incompat {
-      border-color: var(--incompat-bd, var(--danger)) !important;
-    }
-    .asset-card.is-incompat {
-      border-color: var(--incompat-bd, var(--danger)) !important;
-      box-shadow: inset 0 0 0 1px var(--incompat-bd, var(--danger));
+      justify-content: flex-end;
     }
 
-    /* 삭제된 파일 전용 빨간색 강조 스타일 */
-    .is-deleted {
-      background: var(--deleted-bg) !important;
-      box-shadow: inset 4px 0 0 var(--deleted-bd);
-    }
-    .list-row.is-deleted:hover {
-      background: var(--deleted-hover) !important;
-    }
-    .is-deleted .pack-title,
-    .is-deleted .pack-title-text,
-    .is-deleted .line-sub {
-      color: var(--deleted-tx);
-    }
-    .single-list-wrap > .list-row.is-deleted {
-      border-color: var(--deleted-bd) !important;
-    }
-    .asset-card.is-deleted {
-      border-color: var(--deleted-bd) !important;
-      box-shadow: inset 0 0 0 1px var(--deleted-bd);
-    }
-    .pack-group.is-deleted {
-      border-color: var(--deleted-bd);
-    }
-    .pack-header.is-deleted {
-      background: var(--deleted-bg) !important;
-      border-bottom-color: rgba(239, 68, 68, 0.35);
-      box-shadow: inset 4px 0 0 var(--deleted-bd);
-    }
-    .pack-header.is-deleted:hover {
-      background: var(--deleted-hover) !important;
-    }
-
+    /* 복사 강조 & 빈 화면 */
     @keyframes copyFlash {
-      0% { box-shadow: inset 0 0 0 2px #10b981; background: rgba(16, 185, 129, 0.16); }
-      100% { box-shadow: inset 0 0 0 0 rgba(16, 185, 129, 0); }
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+      100% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
     }
-    .copy-flash { animation: copyFlash 0.55s ease-out; }
-
-    /* 빈 상태 */
+    .copy-flash {
+      animation: copyFlash 0.45s ease-out;
+    }
     .empty-state {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      min-height: 300px;
-      padding: 36px 16px;
       text-align: center;
-      color: var(--text-muted);
       gap: 10px;
-      background: var(--surface);
+      padding: 56px 20px;
+      border-radius: 12px;
       border: 1px dashed var(--border);
-      border-radius: 14px;
+      background: var(--surface);
+      color: var(--text-sub);
+      margin-top: 8px;
     }
-    .empty-state h3 { font-size: 15px; font-weight: 800; color: var(--text); }
-    .empty-state p { font-size: 12.5px; line-height: 1.5; }
+    .empty-state h3 {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .empty-state p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
 
     /* =====================================================================
-       모달 & 컴팩트 커스텀 선택바
+       모달 / 탭 / 안내 단계 박스
        ===================================================================== */
     .modal-overlay {
-      display: none;
       position: fixed;
       inset: 0;
-      z-index: 60;
-      background: var(--backdrop);
+      z-index: 100;
+      display: none;
       align-items: center;
       justify-content: center;
-      padding: 14px;
+      padding: 16px;
+      background: var(--backdrop);
+      backdrop-filter: blur(2px);
     }
-    .modal-overlay.show { display: flex; }
-
+    .modal-overlay.show {
+      display: flex;
+    }
     .modal {
-      width: 100%;
-      max-width: 560px;
-      max-height: 90vh;
+      width: min(560px, 100%);
+      max-height: min(90vh, 820px);
       display: flex;
       flex-direction: column;
+      border-radius: 14px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
       box-shadow: var(--shadow);
       overflow: hidden;
     }
-    .modal.wide { max-width: 660px; }
-    .modal.narrow { max-width: 390px; }
-
+    .modal.wide {
+      width: min(680px, 100%);
+    }
+    .modal.narrow {
+      width: min(400px, 100%);
+    }
     .modal-head {
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 16px;
+      gap: 10px;
+      padding: 13px 16px;
       border-bottom: 1px solid var(--border-subtle);
     }
-    .modal-head h3 { font-size: 14.5px; font-weight: 800; }
-
+    .modal-head h3 {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+    }
     .modal-tabs {
       flex-shrink: 0;
       display: flex;
-      gap: 2px;
+      align-items: center;
+      gap: 4px;
       padding: 0 12px;
       border-bottom: 1px solid var(--border-subtle);
+      background: var(--surface);
       overflow-x: auto;
     }
     .tab-btn {
-      padding: 10px 12px;
-      font-size: 12px;
+      padding: 11px 14px;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--text-muted);
       border-bottom: 2px solid transparent;
       white-space: nowrap;
+      transition: color 0.14s, border-color 0.14s;
+    }
+    .tab-btn:hover {
+      color: var(--text);
     }
     .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+    .sync-step {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
 
     .modal-body {
       flex: 1;
@@ -1168,9 +1235,9 @@
       display: flex;
       align-items: center;
       gap: 4px;
-      padding: 6px 9px;
+      padding: 7px 11px;
       border-radius: 6px;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 500;
       line-height: 1.35;
       color: var(--text);
@@ -1197,14 +1264,22 @@
       font-weight: 600;
     }
 
-    .sync-step {
-      padding: 12px;
+    /* 백업/복원 상단 안내 박스 (가독성 강화) */
+    .backup-notice {
+      padding: 13px 15px;
       border-radius: 10px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      background: #e0f2fe;
+      border: 1.5px solid #38bdf8;
+      color: #0c4a6e;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.65;
+      word-break: keep-all;
+    }
+    [data-theme="dark"] .backup-notice {
+      background: rgba(14, 165, 233, 0.16);
+      border-color: rgba(56, 189, 248, 0.55);
+      color: #e0f2fe;
     }
     .step-badge {
       display: inline-flex;
@@ -1284,24 +1359,66 @@
     }
     .bookmarklet-btn:active { cursor: grabbing; }
 
-    /* 예상 질문 (잘림 방지) */
+    /* 예상 질문 (전체 여닫기 + 개별 여닫기) */
     .faq-box {
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface);
+      overflow: hidden;
     }
-    .faq-title {
-      padding: 9px 12px;
+    .faq-toggle-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 11px 14px;
       background: var(--surface-soft);
       border-bottom: 1px solid var(--border-subtle);
-      border-radius: 10px 10px 0 0;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 800;
+      color: var(--text);
+      text-align: left;
+      transition: background 0.14s;
     }
-    .faq-item { border-bottom: 1px solid var(--border-subtle); padding: 9px 12px; }
+    .faq-toggle-header:hover { background: var(--hover); }
+    .faq-box.is-collapsed .faq-toggle-header { border-bottom: none; }
+    .faq-box.is-collapsed .faq-list-wrap { display: none; }
+    .faq-chevron {
+      flex-shrink: 0;
+      color: var(--text-muted);
+      transition: transform 0.16s ease, color 0.14s;
+    }
+    .faq-box.is-collapsed .faq-toggle-header .faq-chevron { transform: rotate(-90deg); }
+    .faq-item { border-bottom: 1px solid var(--border-subtle); }
     .faq-item:last-child { border-bottom: none; }
-    .faq-q { font-size: 12px; font-weight: 800; color: var(--text); margin-bottom: 3px; }
-    .faq-a { font-size: 11.5px; color: var(--text-sub); line-height: 1.5; }
+    .faq-q-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text);
+      text-align: left;
+      line-height: 1.4;
+      word-break: keep-all;
+      transition: background 0.14s;
+    }
+    .faq-q-btn:hover { background: var(--hover); }
+    .faq-q-btn .faq-chevron { transform: rotate(-90deg); }
+    .faq-item.is-open .faq-q-btn .faq-chevron { transform: rotate(0deg); color: var(--accent); }
+    .faq-a {
+      display: none;
+      padding: 0 14px 12px;
+      font-size: 12px;
+      color: var(--text-sub);
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+    .faq-item.is-open .faq-a { display: block; }
 
     /* 내 클립스튜디오 버전 설정 & 확대 미리보기 */
     .color-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
@@ -1629,16 +1746,16 @@
       <form id="editForm" class="modal-body">
         <input type="hidden" id="editId" />
         <div class="thumb-editor">
-          <div class="thumb-preview"><img id="editThumbPreview" alt="소재 썸네일 미리보기" /></div>
+          <div class="thumb-preview"><img id="editThumbPreview" alt="썸네일 미리보기" /></div>
           <div class="field" style="flex:1;min-width:0;">
-            <label for="editThumbUrl">개별 썸네일 (주소 / 파일 업로드 / Ctrl+V)</label>
-            <input id="editThumbUrl" class="input" type="text" placeholder="이미지 주소를 입력하거나 Ctrl+V로 붙여넣으십시오." />
+            <label for="editThumbUrl">썸네일 이미지 주소</label>
+            <input id="editThumbUrl" class="input" type="text" placeholder="이미지 주소를 입력하거나 붙여넣으십시오." />
             <div style="display:flex;gap:8px;align-items:center;margin-top:2px;">
               <label class="secondary-btn" style="height:32px;font-size:12px;cursor:pointer;">
                 파일 업로드
                 <input id="editThumbFile" type="file" accept="image/*" style="display:none;" />
               </label>
-              <span class="field-hint">자동으로 크기를 줄여 저장합니다.</span>
+              <span class="field-hint">이미지 붙여넣기(Ctrl+V)도 지원됩니다.</span>
             </div>
           </div>
         </div>
@@ -1657,31 +1774,30 @@
         </div>
 
         <div class="field">
-          <label for="editPackName">소재 이름 (묶음 원본 제목)</label>
+          <label for="editPackName">소재 이름 *</label>
           <input id="editPackName" class="input" type="text" required />
         </div>
 
-        <div class="form-row">
-          <div class="field">
-            <label for="editSubName">개별 소재 이름</label>
-            <input id="editSubName" class="input" type="text" placeholder="비워두면 단일 소재로 표시됩니다." />
-          </div>
-          <div class="field">
-            <label for="editCspVersion">호환 버전 (선택)</label>
-            <input id="editCspVersion" class="input" type="text" placeholder="예: 2.2 또는 4.1" />
-          </div>
+        <div class="field">
+          <label for="editSubName">개별 소재 이름 (세트 구성 시)</label>
+          <input id="editSubName" class="input" type="text" placeholder="단일 소재라면 비워두십시오." />
+        </div>
+
+        <div class="field">
+          <label for="editFolderSelect">정리 분류 폴더</label>
+          <select id="editFolderSelect"></select>
         </div>
 
         <div class="form-row">
           <div class="field">
-            <label for="editFolderSelect">정리 분류 폴더</label>
-            <select id="editFolderSelect"></select>
+            <label for="editCspVersion">호환 버전</label>
+            <input id="editCspVersion" class="input" type="text" placeholder="예: 2.2 또는 4.1" />
           </div>
           <div class="field">
             <label for="editStatus">보유 상태</label>
             <select id="editStatus">
               <option value="registered">등록됨</option>
-              <option value="deleted_owned">삭제됨·보유</option>
+              <option value="deleted_owned">삭제됨/비공개</option>
             </select>
           </div>
         </div>
@@ -1772,7 +1888,7 @@
             <select id="packEditStatus">
               <option value="keep">기존 값 유지</option>
               <option value="registered">등록됨</option>
-              <option value="deleted_owned">삭제됨·보유</option>
+              <option value="deleted_owned">삭제됨/비공개</option>
             </select>
           </div>
           <div class="field">
@@ -1822,7 +1938,7 @@
       <div id="tab-script" class="modal-body">
         <div class="sync-step">
           <span class="step-badge"><span class="step-num">1</span>북마크바 등록</span>
-          <p class="step-desc"><span class="kbd">Ctrl</span>+<span class="kbd">Shift</span>+<span class="kbd">B</span>(맥 <span class="kbd">Cmd</span>+<span class="kbd">Shift</span>+<span class="kbd">B</span>)로 북마크바를 연 뒤 아래 버튼을 끌어다 놓습니다.</p>
+          <p class="step-desc"><span class="kbd">Ctrl</span>+<span class="kbd">Shift</span>+<span class="kbd">B</span>(맥 <span class="kbd">Cmd</span>+<span class="kbd">Shift</span>+<span class="kbd">B</span>)로 북마크바를 연 뒤 아래 버튼을 끌어다 놓는다.</p>
           <div class="bookmarklet-bar">
             <a id="bookmarkletLink" class="bookmarklet-btn" href="#" draggable="true">클립스튜디오 소재 정리함</a>
           </div>
@@ -1830,7 +1946,7 @@
 
         <div class="sync-step">
           <span class="step-badge"><span class="step-num">2</span>북마클릿 코드 복사</span>
-          <p class="step-desc">코드를 복사한 뒤 북마크바의 <strong>[클립스튜디오 소재 정리함] 우클릭</strong> → 수정 → URL 칸에 붙여넣고 저장합니다.</p>
+          <p class="step-desc">코드를 복사한 뒤 북마크바의 <strong>[클립스튜디오 소재 정리함] 우클릭</strong> → 수정 → URL 칸에 붙여넣고 저장한다.</p>
           <div>
             <button id="copyBookmarkletBtn" class="primary-btn" type="button" style="height:34px;">북마클릿 코드 복사</button>
           </div>
@@ -1839,7 +1955,7 @@
 
         <div class="sync-step">
           <span class="step-badge"><span class="step-num">3</span>클립스튜디오 웹 [내 다운로드] 접속</span>
-          <p class="step-desc">아래 버튼으로 클립스튜디오 다운로드 페이지를 열고 로그인합니다.</p>
+          <p class="step-desc">아래 버튼으로 클립스튜디오 다운로드 페이지를 열고 로그인한다.</p>
           <div>
             <a class="secondary-btn" href="https://assets.clip-studio.com/ko-kr/download-list" target="_blank" rel="noopener noreferrer" style="height:34px;">내 다운로드 페이지 열기 ↗</a>
           </div>
@@ -1847,12 +1963,12 @@
 
         <div class="sync-step">
           <span class="step-badge"><span class="step-num">4</span>프로그램 실행</span>
-          <p class="step-desc">[내 다운로드] 화면에서 북마크바의 <strong>[클립스튜디오 소재 정리함]</strong>을 클릭합니다.</p>
+          <p class="step-desc">[내 다운로드] 화면에서 북마크바의 <strong>[클립스튜디오 소재 정리함]</strong>을 클릭한다.</p>
         </div>
 
         <div class="sync-step">
           <span class="step-badge">등록 속도</span>
-          <p class="step-desc">속도를 변경한 경우 2번에서 북마클릿 코드를 다시 복사해 URL 칸에 덮어쓰십시오.</p>
+          <p class="step-desc">속도를 변경한 경우 2번에서 북마클릿 코드를 다시 복사해 URL 칸에 덮어쓴다.</p>
           <select id="syncConcurrency" class="speed-select" aria-label="등록 속도 선택">
             <option value="2">안전 (동시 2개 · 느림, 서버 부담 최소)</option>
             <option value="4">보통 (동시 4개 · 안정적)</option>
@@ -1860,26 +1976,6 @@
             <option value="8">매우 빠름 (동시 8개 · 일시 제한 주의)</option>
             <option value="10">최대 속도 (동시 10개 · 서버 제한 가능)</option>
           </select>
-        </div>
-
-        <div class="faq-box">
-          <div class="faq-title">예상 질문</div>
-          <div class="faq-item">
-            <div class="faq-q">왜 최신 다운로드 순으로 바로 정렬되지 않나요?</div>
-            <div class="faq-a">이 정리함은 1페이지부터 순서를 역산하여 저장합니다. 전체 스캔을 한 번 마치면 이후 새로 내려받은 소재가 맨 위에 배치됩니다.</div>
-          </div>
-          <div class="faq-item">
-            <div class="faq-q">이미 등록된 소재는 중복으로 다시 들어가나요?</div>
-            <div class="faq-a">아닙니다. 이미 등록된 소재는 자동으로 건너뛰며, 목록 상단에 다시 내려받아 올라온 업데이트 소재만 새로 읽어와 덮어씁니다.</div>
-          </div>
-          <div class="faq-item">
-            <div class="faq-q">팝업이 차단되어 전송이 안 되면 어떻게 합니까?</div>
-            <div class="faq-a">클립스튜디오 화면의 안내 창에서 추출 파일을 내려받은 뒤 [백업 / 복원] 탭의 파일 가져오기로 합치십시오.</div>
-          </div>
-          <div class="faq-item">
-            <div class="faq-q">수집을 멈추고 싶을 때는 어떻게 합니까?</div>
-            <div class="faq-a">우측 하단 진행 창의 [수집중지] 버튼을 누르거나 이 정리함 탭을 닫으십시오.</div>
-          </div>
         </div>
 
         <div class="sync-step">
@@ -1923,7 +2019,55 @@
                 <span id="myCspPreviewStatus" class="incompat-badge">사용 어려움</span>
               </div>
               <div class="ver-preview-title">예시 소재 이름 / 1234567</div>
-              <div class="field-hint">내 버전보다 높은 소재는 위 색상과 배지로 구분됩니다.</div>
+              <div class="field-hint">내 버전보다 높은 소재는 위 색상과 배지로 구분된다.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 예상 질문 (맨 아래 배치 · 전체 여닫기 + 개별 여닫기) -->
+        <div id="faqBox" class="faq-box is-collapsed">
+          <button id="faqBoxToggle" type="button" class="faq-toggle-header" aria-expanded="false" aria-controls="faqListWrap">
+            <span>예상 질문</span>
+            <svg class="faq-chevron" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" />
+            </svg>
+          </button>
+          <div id="faqListWrap" class="faq-list-wrap">
+            <div class="faq-item">
+              <button type="button" class="faq-q-btn" aria-expanded="false">
+                <span>삭제된 파일은 어떻게 하나요?</span>
+                <svg class="faq-chevron" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" />
+                </svg>
+              </button>
+              <div class="faq-a">클립스튜디오에서 삭제되거나 비공개 처리된 소재는 상세 정보를 불러올 수 없어 자동 분류가 되지 않는다. 목록에 빨간색으로 표시되며 [직접 입력 필요] 안내가 붙으므로, 편집 버튼을 눌러 분류 폴더를 직접 입력해야 한다.</div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-q-btn" aria-expanded="false">
+                <span>이미 등록된 소재는 중복으로 다시 들어가나요?</span>
+                <svg class="faq-chevron" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" />
+                </svg>
+              </button>
+              <div class="faq-a">중복으로 추가되지 않는다. 이미 등록된 소재는 자동으로 건너뛰며, 목록 상단에 다시 내려받아 올라온 업데이트 소재만 새로 읽어와 덮어쓴다.</div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-q-btn" aria-expanded="false">
+                <span>팝업이 차단되어 전송이 안 되면 어떻게 하나요?</span>
+                <svg class="faq-chevron" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" />
+                </svg>
+              </button>
+              <div class="faq-a">클립스튜디오 화면의 안내 창에서 추출 파일을 내려받은 뒤, [백업 / 복원] 탭의 파일 가져오기로 불러와 합친다.</div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-q-btn" aria-expanded="false">
+                <span>수집을 멈추고 싶을 때는 어떻게 하나요?</span>
+                <svg class="faq-chevron" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" />
+                </svg>
+              </button>
+              <div class="faq-a">우측 하단 진행 현황 창의 [수집중지] 버튼을 누르거나 이 정리함 탭을 닫으면 수집이 즉시 멈춘다.</div>
             </div>
           </div>
         </div>
@@ -1963,7 +2107,7 @@
               <label for="manualStatus">보유 상태</label>
               <select id="manualStatus">
                 <option value="registered">등록됨</option>
-                <option value="deleted_owned">삭제됨·보유</option>
+                <option value="deleted_owned">삭제됨/비공개</option>
               </select>
             </div>
           </div>
@@ -1982,25 +2126,26 @@
 
       <!-- 탭 3: 백업 / 복원 -->
       <div id="tab-backup" class="modal-body" style="display:none;">
-        <div class="field-hint" style="padding:10px 12px;border-radius:9px;background:var(--surface-soft);border:1px solid var(--border);">
-          이 정리함은 별도 서버 없이 현재 브라우저 내부 저장소에 보관합니다. 기기를 옮기거나 브라우저를 초기화하기 전에 백업 파일을 내려받으십시오.
+        <div class="backup-notice">
+          이 정리함은 별도 서버 없이 현재 브라우저 내부 저장소에 보관한다.<br />
+          기기를 옮기거나 브라우저를 초기화하기 전에 백업 파일을 미리 내려받아야 한다.
         </div>
 
         <div class="backup-grid">
           <button id="exportJsonBtn" class="backup-card" type="button">
             <strong>백업 파일 내려받기</strong>
-            <span>소재·폴더·정리 상태·설정을 파일(.json)로 저장합니다.</span>
+            <span>소재·폴더·정리 상태·설정을 파일(.json)로 저장한다.</span>
           </button>
           <label class="backup-card">
             <strong>파일 가져오기 / 복원</strong>
-            <span>백업 파일 또는 추출 파일을 불러와 병합·복원합니다.</span>
+            <span>백업 파일 또는 추출 파일을 불러와 병합·복원한다.</span>
             <input id="importBackupFile" type="file" accept=".json,application/json" style="display:none;" />
           </label>
         </div>
 
         <div class="sync-step">
           <span class="step-badge">이전 저장 데이터 복구</span>
-          <p class="step-desc">업데이트 후 기존 소재가 보이지 않는다면 같은 브라우저에 남아 있는 이전 저장소를 찾아 병합하거나 복원합니다.</p>
+          <p class="step-desc">업데이트 후 기존 소재가 보이지 않는다면 같은 브라우저에 남아 있는 이전 저장소를 찾아 병합하거나 복원한다.</p>
           <div>
             <button id="scanRecoveryBtn" class="secondary-btn" type="button" style="height:32px;">이전 / 다른 DB 복구 찾기</button>
           </div>
@@ -2063,7 +2208,7 @@
       <button id="progressHideBtn" class="secondary-btn" type="button" style="height:34px;font-size:12px;">숨기기</button>
       <button id="progressDoneCloseBtn" class="primary-btn" type="button" style="height:34px;font-size:12px;display:none;">닫기</button>
     </div>
-    <div id="progressNote" class="progress-note">이 창을 숨겨도 수집은 계속 됩니다. 이 탭을 닫을 시에도 수집이 멈춥니다.</div>
+    <div id="progressNote" class="progress-note">이 창을 숨겨도 수집은 계속된다. 이 탭을 닫으면 수집이 멈춘다.</div>
     <div id="progressLog" class="progress-log"></div>
   </div>
 
@@ -2916,7 +3061,7 @@
         menu.style.visibility = 'hidden';
         menu.style.display = 'flex';
         const rect = entry.btn.getBoundingClientRect();
-        const menuW = Math.min(280, Math.max(rect.width, 168));
+        const menuW = Math.max(168, Math.min(rect.width, window.innerWidth - 20));
         menu.style.width = `${menuW}px`;
         const maxH = 196;
         const spaceBelow = window.innerHeight - rect.bottom - 10;
@@ -3344,15 +3489,40 @@
         }
 
         function isDeletedNotice(txt) {
-          return /삭제된?\s*소재|삭제됨|삭제되었습니다|삭제\s*처리|공개\s*종료|공개\s*중지|비공개|열람할\s*수\s*없|찾을\s*수\s*없|削除され|削除済|非公開|公開終了|利用できません|見つかりません|has been deleted|deleted material|was deleted|no longer available|unavailable|not found|removed material|cannot be displayed/i.test(String(txt || ''));
+          return /공개되지\s*않|공개\s*중지|공개\s*종료|비공개|삭제된?\s*소재|삭제됨|삭제되었습니다|삭제\s*처리|열람할\s*수\s*없|찾을\s*수\s*없|公開されていません|公開されておりません|公開終了|公開停止|削除され|削除済|非公開|利用できません|見つかりません|has been deleted|deleted material|was deleted|no longer available|not been published|not published|is not public|is private|private material|unavailable|not found|removed material|cannot be displayed|access denied/i.test(String(txt || ''));
+        }
+
+        function isGenericTitle(t) {
+          var s = String(t || '').replace(/\s+/g, ' ').trim();
+          if (!s) return true;
+          if (/^(?:clip\s*studio\s*assets|error|errors|404\b|403\b|not\s*found|エラー|ページが見つかりません|오류|안내)$/i.test(s)) return true;
+          if (isDeletedNotice(s) && s.length <= 60) return true;
+          return false;
+        }
+
+        function isLoginPage(doc) {
+          if (!doc) return false;
+          return Boolean(doc.querySelector('input[type="password"], form[action*="login"], form[action*="signin"]'));
+        }
+
+        function isBadMetaAncestor(el, root) {
+          var cur = el;
+          while (cur && cur !== root) {
+            var cls = String(cur.className || '');
+            if (/author|creator|profile|avatar|price|downloadcount|download-count/i.test(cls)) return true;
+            cur = cur.parentElement;
+          }
+          return false;
         }
 
         function isNoiseTitle(t) {
           var s = String(t || '').trim();
           if (!s || s.length < 2) return true;
           if (/^\d{4}[\/.\-]\d{1,2}[\/.\-]\d{1,2}/.test(s)) return true;
+          if (/^[\d,]+$/.test(s)) return true;
+          if (/^[\d,]+\s*(?:cp|gold|clippy|pt)$/i.test(s)) return true;
           if (/^(재다운로드|다운로드|삭제|redownload|download|delete|再ダウンロード|ダウンロード|削除|cp|gold|무료|free|無料|\d+)$/i.test(s)) return true;
-          if (/^(삭제된?\s*소재(입니다)?\.?|삭제됨|삭제되었습니다|削除された素材(です)?|deleted material|this material has been deleted\.?)$/i.test(s)) return true;
+          if (/^(?:지정하신\s*소재는\s*공개되지\s*않았습니다\.?|삭제된?\s*소재(?:입니다)?\.?|삭제됨|삭제되었습니다|指定された素材は公開されていません。?|削除された素材(?:です)?。?|deleted material|this material has been deleted\.?|the specified material is not published\.?)$/i.test(s)) return true;
           return false;
         }
 
@@ -3452,27 +3622,29 @@
           var packName = '';
           var titleEls = card.querySelectorAll('[class*="title"], [class*="name"], h2, h3, h4, strong, figcaption');
           for (var ni = 0; ni < titleEls.length; ni++) {
+            if (isBadMetaAncestor(titleEls[ni], card)) continue;
             var nt = (titleEls[ni].textContent || '').replace(/\s+/g, ' ').trim();
-            if (!isNoiseTitle(nt) && nt !== cspType && nt.length <= 120) {
+            if (!isNoiseTitle(nt) && !isGenericTitle(nt) && nt !== cspType && nt.length <= 120) {
               packName = nt;
               break;
             }
           }
           if (!packName && anchor) {
             var at = (anchor.getAttribute('title') || '').replace(/\s+/g, ' ').trim();
-            if (!isNoiseTitle(at) && at !== cspType) packName = at;
+            if (!isNoiseTitle(at) && !isGenericTitle(at) && at !== cspType) packName = at;
           }
           if (!packName) {
             for (var ai = 0; ai < imgs.length; ai++) {
+              if (isBadMetaAncestor(imgs[ai], card)) continue;
               var alt = (imgs[ai].getAttribute('alt') || '').replace(/\s+/g, ' ').trim();
-              if (!isNoiseTitle(alt) && alt !== cspType) { packName = alt; break; }
+              if (!isNoiseTitle(alt) && !isGenericTitle(alt) && alt !== cspType) { packName = alt; break; }
             }
           }
           if (!packName) {
             var lines = (card.innerText || card.textContent || '').split(/[\n\r]+/);
             for (var li = 0; li < lines.length; li++) {
               var ln = lines[li].replace(/\s+/g, ' ').trim();
-              if (!isNoiseTitle(ln) && ln !== cspType && ln.length <= 100 && !isDeletedNotice(ln)) {
+              if (!isNoiseTitle(ln) && !isGenericTitle(ln) && ln !== cspType && ln.length <= 100 && !isDeletedNotice(ln)) {
                 packName = ln;
                 break;
               }
@@ -3879,30 +4051,42 @@
           var enH1 = en ? en.querySelector('h1') : null;
           var jaOg = ja ? ja.querySelector('meta[property="og:image"], meta[name="og:image"]') : null;
           var enOg = en ? en.querySelector('meta[property="og:image"], meta[name="og:image"]') : null;
-          var packThumb = (jaOg && jaOg.content) || (enOg && enOg.content) || target.thumb || '';
+          var ogThumb = (jaOg && jaOg.content) || (enOg && enOg.content) || '';
+          var isGenericOg = /\/(?:ogp|default|common|assets_og|noimage|no_image)\b/i.test(ogThumb);
+          var packThumb = (!isGenericOg && ogThumb) || target.thumb || '';
+          var deletedThumb = target.thumb || (!isGenericOg ? ogThumb : '');
           var enFiles = en ? filesOfDoc(en, id) : new Map();
           var jaFiles = ja ? filesOfDoc(ja, id) : new Map();
-          var packName = originalName(jaH1, enH1);
+          var rawPackName = originalName(jaH1, enH1);
+          var packName = isGenericTitle(rawPackName) ? '' : rawPackName;
 
-          var errBoxJa = ja ? ja.querySelector('.error, .notFound, [class*="error"], [class*="not-found"], [class*="deleted"]') : null;
-          var errBoxEn = en ? en.querySelector('.error, .notFound, [class*="error"], [class*="not-found"], [class*="deleted"]') : null;
-          var looksDeletedDetail = (!packName && jaFiles.size === 0 && enFiles.size === 0)
-            || isDeletedNotice(jaH1 ? jaH1.textContent : '')
-            || isDeletedNotice(enH1 ? enH1.textContent : '')
-            || (jaFiles.size === 0 && enFiles.size === 0 && (
-              (errBoxJa && isDeletedNotice(errBoxJa.textContent)) ||
-              (errBoxEn && isDeletedNotice(errBoxEn.textContent))
-            ))
-            || /^404\b|not found/i.test(String(packName || '').trim());
+          var hasLoginWall = (ja && isLoginPage(ja)) || (en && isLoginPage(en));
+          var hasNoFiles = jaFiles.size === 0 && enFiles.size === 0;
+          var hasValidTypeLink = Boolean(
+            (ja && ja.querySelector('a[href*="search?type="]')) ||
+            (en && en.querySelector('a[href*="search?type="]'))
+          );
+          var errBoxJa = ja ? ja.querySelector('.error, .notFound, [class*="error"], [class*="not-found"], [class*="deleted"], [class*="private"], [class*="unpublished"], main') : null;
+          var errBoxEn = en ? en.querySelector('.error, .notFound, [class*="error"], [class*="not-found"], [class*="deleted"], [class*="private"], [class*="unpublished"], main') : null;
+          var errTxtJa = errBoxJa ? (errBoxJa.textContent || '').replace(/\s+/g, ' ').trim() : '';
+          var errTxtEn = errBoxEn ? (errBoxEn.textContent || '').replace(/\s+/g, ' ').trim() : '';
+
+          var looksDeletedDetail = (!hasLoginWall && hasNoFiles) && (
+            !packName ||
+            isDeletedNotice(jaH1 ? jaH1.textContent : '') ||
+            isDeletedNotice(enH1 ? enH1.textContent : '') ||
+            (!hasValidTypeLink && (isDeletedNotice(errTxtJa) || isDeletedNotice(errTxtEn))) ||
+            /^404\b|^403\b|not found/i.test(String(rawPackName || '').trim())
+          );
 
           if (looksDeletedDetail || target.isDeleted) {
             var dType = (en ? typeOfDoc(en) : '') || (ja ? typeOfDoc(ja) : '') || '';
-            var usableName = (!looksDeletedDetail && packName) ? packName : '';
-            return makeDeletedResult(packThumb, usableName, dType);
+            var usableName = target.packName || (packName && !isDeletedNotice(packName) ? packName : '');
+            return makeDeletedResult(deletedThumb, usableName, dType);
           }
 
           if (!packName) {
-            if (target.packName) return makeDeletedResult(packThumb, '', '');
+            if (target.packName) return makeDeletedResult(deletedThumb, '', '');
             throw new Error('상세 페이지 제목 없음');
           }
 
@@ -4487,7 +4671,7 @@
           { id: 'undone', label: '미정리' },
           { id: 'done', label: '정리완료' },
           { id: 'registered', label: '등록됨' },
-          { id: 'deleted_owned', label: '삭제됨·보유' },
+          { id: 'deleted_owned', label: '삭제됨/비공개' },
         ];
         const box = document.getElementById('statusChips');
         box.innerHTML = defs.map((d) =>
@@ -4528,8 +4712,15 @@
 
       function renderDeletedLineBadges(it) {
         const isUnclassified = !it.folderId || it.folderId === 'f_미분류';
-        const hint = isUnclassified ? '직접 분류해야 합니다' : getFolderPath(it);
-        return `<span class="deleted-badge">삭제된 파일</span>${renderCspTypeBadge(it.cspType)}<span class="manual-cat-hint">${esc(hint)}</span>`;
+        const hintHtml = isUnclassified
+          ? '<span class="manual-cat-hint">직접 분류해야 합니다</span>'
+          : `<span class="folder-tag">${esc(getFolderPath(it))}</span>`;
+        return `<span class="deleted-badge">삭제됨/비공개</span>${renderCspTypeBadge(it.cspType)}${hintHtml}`;
+      }
+
+      function renderDeletedRecHtml(it) {
+        const isUnclassified = !it.folderId || it.folderId === 'f_미분류';
+        return isUnclassified ? '<div class="line-rec"><span class="rec-manual">직접 입력 필요</span></div>' : '';
       }
 
       function renderPackHeaderHtml(g, packTypeCache, gIdx) {
@@ -4547,7 +4738,7 @@
 
         const badges = [];
         if (allDeleted) {
-          badges.push('<span class="deleted-badge">삭제된 파일</span>');
+          badges.push('<span class="deleted-badge">삭제됨/비공개</span>');
           if (innerTypes.length) innerTypes.forEach((t) => badges.push(renderCspTypeBadge(t)));
           else badges.push(renderCspTypeBadge(packCspType));
           const anyClassified = g.items.some((x) => x.folderId && x.folderId !== 'f_미분류');
@@ -4585,7 +4776,7 @@
                   <div class="pack-badges">${badges.join('')}</div>
                   <div class="pack-title-line">
                     <span class="pack-title-text">${esc(g.packName)}</span>
-                    ${allDeleted ? '' : `<span class="pack-sep">/</span><span class="pack-id">${esc(g.contentId || '번호 없음')}</span>`}
+                    <span class="pack-sep">/</span><span class="pack-id">${esc(g.contentId || '번호 없음')}</span>
                     <span class="count-pill">${g.items.length}개</span>
                   </div>
                 </div>
@@ -4636,10 +4827,10 @@
               <div class="line-csp">${badges.join('')}</div>
               <div class="line-pack ${multi ? '' : 'single-bold'}">
                 <span class="pack-title">${esc(it.packName)}</span>
-                ${isDeleted ? '' : `<span class="pack-sep">/</span><span class="pack-id">${esc(it.contentId || '번호 없음')}</span>`}
+                <span class="pack-sep">/</span><span class="pack-id">${esc(it.contentId || '번호 없음')}</span>
               </div>
               ${multi ? `<div class="line-sub">${esc(it.subName)}</div>` : ''}
-              ${isDeleted ? '' : renderRecHtml(it)}
+              ${isDeleted ? renderDeletedRecHtml(it) : renderRecHtml(it)}
             </div>
             <div class="row-actions" data-stop="1">
               <button type="button" class="mini-del-btn" data-del-id="${esc(it.id)}" style="height:32px;">삭제</button>
@@ -4683,9 +4874,9 @@
               <div class="line-csp">${badges.join('')}</div>
               <div class="line-pack single-bold">
                 <span class="pack-title">${esc(it.packName)}</span>
-                ${isDeleted ? '' : `<span class="pack-sep">/</span><span class="pack-id">${esc(it.contentId || '번호 없음')}</span>`}
+                <span class="pack-sep">/</span><span class="pack-id">${esc(it.contentId || '번호 없음')}</span>
               </div>
-              ${isDeleted ? '' : renderRecHtml(it)}
+              ${isDeleted ? renderDeletedRecHtml(it) : renderRecHtml(it)}
               <div class="card-foot" data-stop="1">
                 <button type="button" class="mini-del-btn" data-del-id="${esc(it.id)}">삭제</button>
               </div>
@@ -4772,7 +4963,7 @@
                 <div class="card-body">
                   ${showIndividualBadge ? `<div class="line-csp">${cardBadges.join('')}</div>` : ''}
                   <div class="line-sub">${esc(it.subName || it.packName)}</div>
-                  ${isDeleted ? '' : renderRecHtml(it)}
+                  ${isDeleted ? renderDeletedRecHtml(it) : renderRecHtml(it)}
                   <div class="card-foot" data-stop="1">
                     <button type="button" class="mini-del-btn" data-del-id="${esc(it.id)}">삭제</button>
                   </div>
@@ -5139,10 +5330,10 @@
             detected.textContent = `적용된 기준 버전: Ver.${state.myCspVersion} (이보다 높은 버전 요구 소재 강조)`;
             detected.style.color = 'var(--accent)';
           } else if (raw) {
-            detected.textContent = '예: 2.0, 3.1, 4.0.2 처럼 소수점까지 입력하십시오.';
+            detected.textContent = '예: 2.0, 3.1, 4.0.2 처럼 소수점까지 입력한다.';
             detected.style.color = 'var(--danger)';
           } else {
-            detected.textContent = '버전을 입력하지 않으면 자동 비교 강조가 꺼집니다.';
+            detected.textContent = '버전을 입력하지 않으면 자동 비교 강조가 꺼진다.';
             detected.style.color = 'var(--text-muted)';
           }
         }
@@ -5484,6 +5675,24 @@
         document.querySelectorAll('#syncModal .tab-btn').forEach((b) => {
           b.onclick = () => switchSyncTab(b.dataset.tab);
         });
+
+        // 예상 질문 전체 여닫기 + 개별 질문 여닫기
+        const faqBox = document.getElementById('faqBox');
+        const faqBoxToggle = document.getElementById('faqBoxToggle');
+        if (faqBox && faqBoxToggle) {
+          faqBoxToggle.addEventListener('click', () => {
+            const collapsed = faqBox.classList.toggle('is-collapsed');
+            faqBoxToggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+          });
+          faqBox.querySelectorAll('.faq-q-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const item = btn.closest('.faq-item');
+              if (!item) return;
+              const isOpen = item.classList.toggle('is-open');
+              btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            });
+          });
+        }
         document.querySelectorAll('[data-close]').forEach((b) => {
           b.onclick = () => {
             if (b.dataset.close === 'confirmModal') finishConfirm(false);
@@ -5589,8 +5798,11 @@
           ['packEditCspTypeSelect', 'packEditCspTypeCustom'],
           ['manualCspTypeSelect', 'manualCspTypeCustom'],
         ].forEach(([selId, cusId]) => {
-          document.getElementById(selId).addEventListener('change', (e) => {
-            document.getElementById(cusId).style.display = e.target.value === '__custom__' ? 'block' : 'none';
+          const selEl = document.getElementById(selId);
+          const cusEl = document.getElementById(cusId);
+          if (!selEl || !cusEl) return;
+          selEl.addEventListener('change', (e) => {
+            cusEl.style.display = e.target.value === '__custom__' ? 'block' : 'none';
             syncCompactSelect(e.target);
           });
         });

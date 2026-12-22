@@ -51,6 +51,10 @@
       --ver-bg: #e0f2fe;
       --ver-bd: #7dd3fc;
       --ver-tx: #0369a1;
+      --deleted-bg: #fef2f2;
+      --deleted-hover: #fee2e2;
+      --deleted-bd: #ef4444;
+      --deleted-tx: #b91c1c;
       --rec-main-bg: #dbeafe;
       --rec-main-bd: #60a5fa;
       --rec-main-tx: #1d4ed8;
@@ -81,6 +85,10 @@
       --ver-bg: rgba(14, 165, 233, 0.18);
       --ver-bd: rgba(56, 189, 248, 0.48);
       --ver-tx: #7dd3fc;
+      --deleted-bg: rgba(239, 68, 68, 0.14);
+      --deleted-hover: rgba(239, 68, 68, 0.22);
+      --deleted-bd: #ef4444;
+      --deleted-tx: #fca5a5;
       --rec-main-bg: rgba(30, 58, 138, 0.48);
       --rec-main-bd: #3b82f6;
       --rec-main-tx: #60a5fa;
@@ -520,6 +528,28 @@
       color: var(--warn-tx);
       white-space: nowrap;
     }
+    .deleted-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--danger);
+      color: #fff;
+      white-space: nowrap;
+    }
+    .manual-cat-hint {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-left: 8px;
+      white-space: nowrap;
+    }
+    .asset-card .manual-cat-hint {
+      margin-left: 2px;
+      font-size: 10px;
+    }
     .count-pill {
       display: inline-flex;
       align-items: center;
@@ -680,11 +710,14 @@
        목록형 (List View)
        ===================================================================== */
     .single-list-wrap {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      overflow: visible;
+      box-shadow: none;
     }
 
     .list-row {
@@ -694,12 +727,18 @@
       gap: 10px;
       padding: 10px 12px;
       background: var(--surface);
-      border-bottom: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border);
       cursor: pointer;
       transition: background 0.12s;
       user-select: none;
     }
-    .list-row:last-child { border-bottom: none; }
+    .single-list-wrap > .list-row {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      box-shadow: var(--shadow-sm);
+    }
+    .single-list-wrap > .list-row:last-child { border-bottom: 1px solid var(--border); }
+    .pack-list .list-row:last-child { border-bottom: none; }
     .list-row:hover { background: var(--hover); }
     .list-row.is-done { opacity: 0.72; }
     .list-row.is-done .line-sub,
@@ -886,9 +925,44 @@
       background: var(--incompat-bg, var(--surface)) !important;
       box-shadow: inset 3px 0 0 var(--incompat-bd, var(--danger));
     }
+    .single-list-wrap > .list-row.is-incompat {
+      border-color: var(--incompat-bd, var(--danger)) !important;
+    }
     .asset-card.is-incompat {
       border-color: var(--incompat-bd, var(--danger)) !important;
       box-shadow: inset 0 0 0 1px var(--incompat-bd, var(--danger));
+    }
+
+    /* 삭제된 파일 전용 빨간색 강조 스타일 */
+    .is-deleted {
+      background: var(--deleted-bg) !important;
+      box-shadow: inset 4px 0 0 var(--deleted-bd);
+    }
+    .list-row.is-deleted:hover {
+      background: var(--deleted-hover) !important;
+    }
+    .is-deleted .pack-title,
+    .is-deleted .pack-title-text,
+    .is-deleted .line-sub {
+      color: var(--deleted-tx);
+    }
+    .single-list-wrap > .list-row.is-deleted {
+      border-color: var(--deleted-bd) !important;
+    }
+    .asset-card.is-deleted {
+      border-color: var(--deleted-bd) !important;
+      box-shadow: inset 0 0 0 1px var(--deleted-bd);
+    }
+    .pack-group.is-deleted {
+      border-color: var(--deleted-bd);
+    }
+    .pack-header.is-deleted {
+      background: var(--deleted-bg) !important;
+      border-bottom-color: rgba(239, 68, 68, 0.35);
+      box-shadow: inset 4px 0 0 var(--deleted-bd);
+    }
+    .pack-header.is-deleted:hover {
+      background: var(--deleted-hover) !important;
     }
 
     @keyframes copyFlash {
@@ -1139,6 +1213,32 @@
       font-size: 12.5px;
       font-weight: 800;
       color: var(--text);
+    }
+    .step-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+    }
+    .step-inline-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-sub);
+      cursor: pointer;
+      user-select: none;
+    }
+    .step-inline-check .csp-cb {
+      width: 17px;
+      height: 17px;
+    }
+    .ver-guide-inline {
+      font-size: 11.5px;
+      color: var(--text-sub);
+      line-height: 1.55;
     }
     .step-num {
       width: 21px;
@@ -1783,11 +1883,17 @@
         </div>
 
         <div class="sync-step">
-          <span class="step-badge">내 클립스튜디오 버전 설정 (선택)</span>
-          <label style="display:inline-flex;align-items:center;gap:7px;font-weight:700;cursor:pointer;font-size:12px;">
-            <input id="myCspHighlightCb" class="csp-cb" type="checkbox" />
-            <span>내 버전보다 높은 소재의 배경색을 강조합니다.</span>
-          </label>
+          <div class="step-head-row">
+            <span class="step-badge">내 클립스튜디오 버전 설정 (선택)</span>
+            <label class="step-inline-check">
+              <input id="myCspHighlightCb" class="csp-cb" type="checkbox" />
+              <span>높은 버전 배경색 강조</span>
+            </label>
+          </div>
+          <div class="ver-guide-inline">
+            · 스튜디오 앱: 톱니바퀴(설정) → 맨 하단<br />
+            · PC 브라우저: 물음표 모양(?) → 버전 정보
+          </div>
           <div class="form-row">
             <div class="field">
               <label for="myCspVersionInput">내 클립스튜디오 버전</label>
@@ -1807,12 +1913,6 @@
                 <input id="myCspColorPicker" type="color" value="#ef4444" style="width:36px;height:30px;border:1px solid var(--border);border-radius:6px;background:var(--surface);cursor:pointer;padding:1px;" />
               </div>
             </div>
-          </div>
-          <div style="padding:9px 11px;border-radius:8px;background:var(--surface);border:1px solid var(--border-subtle);font-size:11.5px;color:var(--text-sub);line-height:1.55;">
-            <strong>내 클립스튜디오 버전 확인 방법</strong><br />
-            · Windows: 상단 메뉴 <strong>[도움말]</strong> → <strong>[버전 정보]</strong><br />
-            · macOS: 상단 메뉴 <strong>[CLIP STUDIO PAINT]</strong> → <strong>[버전 정보]</strong><br />
-            · 태블릿/모바일: 왼쪽 위 <strong>[메뉴(≡)]</strong> → <strong>[버전 정보]</strong>
           </div>
           <div id="myCspPreviewBox" class="ver-preview-card">
             <div class="ver-preview-thumb">예시</div>
@@ -1834,25 +1934,24 @@
         <form id="manualForm" style="display:flex;flex-direction:column;gap:12px;">
           <div class="form-row">
             <div class="field">
-              <label for="manualPackName">소재 이름 (필수)</label>
-              <input id="manualPackName" class="input" type="text" placeholder="예: 예시 소재 세트" required />
+              <label for="manualPackName">소재 이름 *</label>
+              <input id="manualPackName" class="input" type="text" required placeholder="예: 예시 브러시 세트" />
             </div>
             <div class="field">
-              <label for="manualContentId">소재번호 (Content ID)</label>
+              <label for="manualContentId">소재번호 (선택)</label>
               <input id="manualContentId" class="input" type="text" placeholder="예: 1234567" />
             </div>
           </div>
 
-          <div class="form-row">
-            <div class="field">
-              <label for="manualCspTypeSelect">클립스튜디오 원본 분류</label>
-              <select id="manualCspTypeSelect"></select>
-              <input id="manualCspTypeCustom" class="input" type="text" placeholder="직접 분류를 입력하십시오." style="display:none;" />
-            </div>
-            <div class="field">
-              <label for="manualFolderSelect">정리 분류 폴더</label>
-              <select id="manualFolderSelect"></select>
-            </div>
+          <div class="field">
+            <label for="manualCspTypeSelect">클립스튜디오 원본 분류</label>
+            <select id="manualCspTypeSelect"></select>
+            <input id="manualCspTypeCustom" class="input" type="text" placeholder="직접 분류를 입력하십시오." style="display:none;" />
+          </div>
+
+          <div class="field">
+            <label for="manualFolderSelect">정리 분류 폴더</label>
+            <select id="manualFolderSelect"></select>
           </div>
 
           <div class="form-row">
@@ -3134,6 +3233,11 @@
               reqCount += 1;
               var res = await fetch(url, { credentials: 'include', signal: ctrl.signal });
               controllers.delete(ctrl);
+              if (res.status === 404 || res.status === 410) {
+                var nfErr = new Error('HTTP ' + res.status);
+                nfErr.isDeleted = true;
+                throw nfErr;
+              }
               if (res.status === 429 || res.status >= 500) {
                 retryCount += 1;
                 await sleepC(800 * (attempt + 1));
@@ -3145,6 +3249,7 @@
             } catch (err) {
               controllers.delete(ctrl);
               if (stopLocked || (err && err.name === 'AbortError')) throw new Error('STOPPED');
+              if (err && err.isDeleted) throw err;
               if (attempt === maxTry - 1) throw err;
               retryCount += 1;
               await sleepC(600 * (attempt + 1));
@@ -3153,42 +3258,371 @@
           throw new Error('RETRY_EXCEEDED');
         }
 
+        var TYPES = {
+          'Balloon': '말풍선',
+          'Image material': '화상 소재',
+          'Brush': '브러시',
+          'Pose': '포즈',
+          '3D head': '3D 머리',
+          '3D hand model': '3D 손',
+          '3D object': '3D 오브젝트',
+          'Gradient': '그라데이션',
+          'Gradient set': '그라데이션 세트',
+          'Color set': '컬러 세트',
+          'Workspace': '워크스페이스',
+          'Auto Action': '오토액션',
+          'Frame template': '컷선 템플릿',
+          'Layer template': '레이어 템플릿',
+          '3D image': '3D 화상',
+          '3D character': '3D 캐릭터',
+          '3D primitive': '3D 프리미티브',
+          'Panorama': '파노라마',
+          'Old format 3D file': '3D 구형식',
+          'Body shape': '체형',
+          'Animation': '애니메이션',
+          'Material catalog': '소재집',
+          'Tool settings (other)': '도구 설정(기타)',
+        };
+        var TYPES_EN_KEYS = Object.keys(TYPES).sort(function (a, b) { return b.length - a.length; });
+        var TYPES_KO = [
+          '그라데이션 세트', '컷선 템플릿', '레이어 템플릿', '도구 설정(기타)',
+          '3D 오브젝트', '3D 캐릭터', '3D 프리미티브', '3D 머리', '3D 손', '3D 화상', '3D 구형식',
+          '화상 소재', '컬러 세트', '그라데이션', '오토액션', '워크스페이스', '애니메이션',
+          '소재집', '브러시', '말풍선', '파노라마', '체형', '포즈'
+        ];
+        var TYPES_JA = [
+          ['グラデーションセット', '그라데이션 세트'],
+          ['コマ枠テンプレート', '컷선 템플릿'],
+          ['レイヤーテンプレート', '레이어 템플릿'],
+          ['ツール設定（その他）', '도구 설정(기타)'],
+          ['ツール設定(その他)', '도구 설정(기타)'],
+          ['3Dオブジェクト', '3D 오브젝트'],
+          ['3Dキャラクター', '3D 캐릭터'],
+          ['3Dプリミティブ', '3D 프리미티브'],
+          ['3D頭部', '3D 머리'],
+          ['3Dハンド', '3D 손'],
+          ['3D画像', '3D 화상'],
+          ['旧形式3D', '3D 구형식'],
+          ['画像素材', '화상 소재'],
+          ['カラーセット', '컬러 세트'],
+          ['グラデーション', '그라데이션'],
+          ['オートアクション', '오토액션'],
+          ['ワークスペース', '워크스페이스'],
+          ['アニメーション', '애니메이션'],
+          ['素材集', '소재집'],
+          ['ブラシ', '브러시'],
+          ['フキダシ', '말풍선'],
+          ['パノラマ', '파노라마'],
+          ['体型', '체형'],
+          ['ポーズ', '포즈']
+        ];
+
+        function simpleHash(str) {
+          var h = 2166136261;
+          var s = String(str || '');
+          for (var i = 0; i < s.length; i++) {
+            h ^= s.charCodeAt(i);
+            h = Math.imul(h, 16777619);
+          }
+          return (h >>> 0).toString(36);
+        }
+
+        function detectTypeFromText(txt) {
+          var s = String(txt || '').trim();
+          if (!s) return '';
+          for (var i = 0; i < TYPES_KO.length; i++) {
+            if (s.indexOf(TYPES_KO[i]) !== -1) return TYPES_KO[i];
+          }
+          var low = s.toLowerCase();
+          for (var j = 0; j < TYPES_EN_KEYS.length; j++) {
+            if (low.indexOf(TYPES_EN_KEYS[j].toLowerCase()) !== -1) return TYPES[TYPES_EN_KEYS[j]];
+          }
+          for (var k = 0; k < TYPES_JA.length; k++) {
+            if (s.indexOf(TYPES_JA[k][0]) !== -1) return TYPES_JA[k][1];
+          }
+          return '';
+        }
+
+        function isDeletedNotice(txt) {
+          return /삭제된?\s*소재|삭제됨|삭제되었습니다|삭제\s*처리|공개\s*종료|공개\s*중지|비공개|열람할\s*수\s*없|찾을\s*수\s*없|削除され|削除済|非公開|公開終了|利用できません|見つかりません|has been deleted|deleted material|was deleted|no longer available|unavailable|not found|removed material|cannot be displayed/i.test(String(txt || ''));
+        }
+
+        function isNoiseTitle(t) {
+          var s = String(t || '').trim();
+          if (!s || s.length < 2) return true;
+          if (/^\d{4}[\/.\-]\d{1,2}[\/.\-]\d{1,2}/.test(s)) return true;
+          if (/^(재다운로드|다운로드|삭제|redownload|download|delete|再ダウンロード|ダウンロード|削除|cp|gold|무료|free|無料|\d+)$/i.test(s)) return true;
+          if (/^(삭제된?\s*소재(입니다)?\.?|삭제됨|삭제되었습니다|削除された素材(です)?|deleted material|this material has been deleted\.?)$/i.test(s)) return true;
+          return false;
+        }
+
+        function getDistinctDetailIds(el) {
+          var ids = new Set();
+          var as = el.querySelectorAll('a[href*="detail?id="]');
+          for (var i = 0; i < as.length; i++) {
+            var m = (as[i].getAttribute('href') || '').match(/id=(\d+)/);
+            if (m) ids.add(m[1]);
+          }
+          return ids;
+        }
+
+        function findCardRoot(anchor) {
+          var cur = anchor;
+          var best = anchor.parentElement || anchor;
+          for (var step = 0; step < 6; step++) {
+            var parent = cur.parentElement;
+            if (!parent) break;
+            var tag = (cur.tagName || '').toUpperCase();
+            if (tag === 'LI' || tag === 'ARTICLE' || tag === 'TR') {
+              best = cur;
+              break;
+            }
+            var pTag = (parent.tagName || '').toUpperCase();
+            if (pTag === 'BODY' || pTag === 'MAIN' || pTag === 'FORM' || pTag === 'HEADER' || pTag === 'FOOTER' || pTag === 'NAV') {
+              break;
+            }
+            if (getDistinctDetailIds(parent).size > 1) {
+              best = cur;
+              break;
+            }
+            var pCls = String(parent.className || '');
+            if (pTag === 'UL' || pTag === 'OL' || pTag === 'TBODY') {
+              best = cur;
+              break;
+            }
+            if (/list|grid|wrap|container/i.test(pCls) && parent.children.length > 1) {
+              best = cur;
+              break;
+            }
+            cur = parent;
+            best = cur;
+          }
+          return best;
+        }
+
+        function tryExtractNumericId(card) {
+          var attrNames = ['data-content-id', 'data-material-id', 'data-id', 'data-asset-id'];
+          for (var i = 0; i < attrNames.length; i++) {
+            var v = card.getAttribute(attrNames[i]) || '';
+            var m = v.match(/^(\d{4,10})$/);
+            if (m) return m[1];
+          }
+          var sub = card.querySelector('[data-content-id], [data-material-id], [data-asset-id], input[type="checkbox"][value]');
+          if (sub) {
+            for (var j = 0; j < attrNames.length; j++) {
+              var sv = sub.getAttribute(attrNames[j]) || '';
+              var sm = sv.match(/^(\d{4,10})$/);
+              if (sm) return sm[1];
+            }
+            var cv = sub.getAttribute('value') || '';
+            var cm = cv.match(/^(\d{5,10})$/);
+            if (cm) return cm[1];
+          }
+          var anyLink = card.querySelector('a[href*="id="]');
+          if (anyLink) {
+            var lm = (anyLink.getAttribute('href') || '').match(/[?&]id=(\d{4,10})/);
+            if (lm) return lm[1];
+          }
+          return '';
+        }
+
+        function extractCardMeta(card, anchor) {
+          var thumb = '';
+          var imgs = card.querySelectorAll('img');
+          for (var ii = 0; ii < imgs.length; ii++) {
+            var img = imgs[ii];
+            var src = img.getAttribute('data-src') || img.getAttribute('data-original') || img.getAttribute('data-lazy') || img.getAttribute('src') || '';
+            if (!src || /^data:image\/(gif|svg)/i.test(src)) continue;
+            if (/\/(icon|avatar|profile|badge|spinner|loading)\b/i.test(src)) continue;
+            try {
+              thumb = new URL(src, O).href;
+              if (/thumb|material|assets|description/i.test(thumb)) break;
+            } catch (e) {}
+          }
+
+          var cspType = '';
+          var typeEls = card.querySelectorAll('[class*="type"], [class*="category"], [class*="genre"], [class*="kind"], [class*="tag"], .badge, a[href*="search?type="]');
+          for (var ti = 0; ti < typeEls.length; ti++) {
+            var foundT = detectTypeFromText(typeEls[ti].textContent);
+            if (foundT) { cspType = foundT; break; }
+          }
+          var fullText = (card.innerText || card.textContent || '').replace(/\s+/g, ' ').trim();
+          if (!cspType) cspType = detectTypeFromText(fullText) || '기타';
+
+          var packName = '';
+          var titleEls = card.querySelectorAll('[class*="title"], [class*="name"], h2, h3, h4, strong, figcaption');
+          for (var ni = 0; ni < titleEls.length; ni++) {
+            var nt = (titleEls[ni].textContent || '').replace(/\s+/g, ' ').trim();
+            if (!isNoiseTitle(nt) && nt !== cspType && nt.length <= 120) {
+              packName = nt;
+              break;
+            }
+          }
+          if (!packName && anchor) {
+            var at = (anchor.getAttribute('title') || '').replace(/\s+/g, ' ').trim();
+            if (!isNoiseTitle(at) && at !== cspType) packName = at;
+          }
+          if (!packName) {
+            for (var ai = 0; ai < imgs.length; ai++) {
+              var alt = (imgs[ai].getAttribute('alt') || '').replace(/\s+/g, ' ').trim();
+              if (!isNoiseTitle(alt) && alt !== cspType) { packName = alt; break; }
+            }
+          }
+          if (!packName) {
+            var lines = (card.innerText || card.textContent || '').split(/[\n\r]+/);
+            for (var li = 0; li < lines.length; li++) {
+              var ln = lines[li].replace(/\s+/g, ' ').trim();
+              if (!isNoiseTitle(ln) && ln !== cspType && ln.length <= 100 && !isDeletedNotice(ln)) {
+                packName = ln;
+                break;
+              }
+            }
+          }
+
+          var dateEl = card.querySelector('time, [class*="date"], [class*="update"]');
+          var sigText = (dateEl ? dateEl.textContent : '') || '';
+          if (!sigText) {
+            var dm = fullText.match(/\d{4}[\/.\-]\d{1,2}[\/.\-]\d{1,2}/);
+            sigText = dm ? dm[0] : '';
+          }
+          var cardCls = String(card.className || '');
+          var isDeleted = !anchor || isDeletedNotice(fullText) || /\b(deleted|removed|unavailable|is-deleted)\b/i.test(cardCls);
+
+          return {
+            thumb: thumb,
+            cspType: cspType,
+            packName: packName,
+            sig: sigText.replace(/\s+/g, ' ').trim().slice(0, 40),
+            isDeleted: isDeleted,
+          };
+        }
+
         function extractCardsFromDoc(doc) {
           var list = [];
-          var localSeen = new Set();
+          var localSeenKeys = new Set();
+          var cardMap = new Map();
+          var parentSet = new Set();
           var anchors = doc.querySelectorAll('a[href*="detail?id="]');
+
           for (var i = 0; i < anchors.length; i++) {
             var a = anchors[i];
             var href = a.getAttribute('href') || '';
             var m = href.match(/id=(\d+)/);
             if (!m) continue;
             var id = m[1];
-            if (localSeen.has(id)) continue;
-            localSeen.add(id);
-            var card = a.closest('li, article, .materialCard') || a.parentElement;
-            var sigText = '';
-            if (card) {
-              var dateEl = card.querySelector('time, [class*="date"], [class*="update"]');
-              sigText = (dateEl ? dateEl.textContent : '') || '';
-              if (!sigText) {
-                var dm = (card.textContent || '').match(/\d{4}[\/.\-]\d{1,2}[\/.\-]\d{1,2}/);
-                sigText = dm ? dm[0] : '';
+            if (localSeenKeys.has(id)) continue;
+            var card = findCardRoot(a);
+            var meta = extractCardMeta(card, a);
+            var entry = {
+              id: id,
+              key: id,
+              sig: meta.sig,
+              thumb: meta.thumb,
+              cspType: meta.cspType,
+              packName: meta.packName,
+              isDeleted: meta.isDeleted,
+              hasDetailLink: true,
+            };
+            cardMap.set(card, entry);
+            localSeenKeys.add(id);
+            if (card && card.parentElement) parentSet.add(card.parentElement);
+          }
+
+          var emittedCards = new Set();
+          parentSet.forEach(function (parent) {
+            var kids = parent.children || [];
+            for (var ci = 0; ci < kids.length; ci++) {
+              var child = kids[ci];
+              if (cardMap.has(child)) {
+                emittedCards.add(child);
+                list.push(cardMap.get(child));
+                continue;
+              }
+              var cCls = String(child.className || '');
+              if (/nav|header|footer|pager|paginat|sort|filter|toolbar|tab/i.test(cCls)) continue;
+              var cText = (child.innerText || child.textContent || '').replace(/\s+/g, ' ').trim();
+              if (!cText) continue;
+              var cMeta = extractCardMeta(child, null);
+              var cId = tryExtractNumericId(child);
+              if (cId || isDeletedNotice(cText) || (cMeta.thumb && cMeta.cspType !== '기타')) {
+                var delName = cMeta.packName || (cId ? ('삭제된 소재 (' + cId + ')') : (cMeta.cspType !== '기타' ? ('삭제된 ' + cMeta.cspType) : '삭제된 소재'));
+                var delKey = cId ? cId : ('del:' + simpleHash(delName + '|' + cMeta.cspType + '|' + cMeta.thumb));
+                if (!localSeenKeys.has(delKey)) {
+                  localSeenKeys.add(delKey);
+                  emittedCards.add(child);
+                  list.push({
+                    id: cId,
+                    key: delKey,
+                    sig: cMeta.sig,
+                    thumb: cMeta.thumb,
+                    cspType: cMeta.cspType,
+                    packName: delName,
+                    isDeleted: true,
+                    hasDetailLink: false,
+                  });
+                }
               }
             }
-            list.push({ id: id, sig: sigText.replace(/\s+/g, ' ').trim().slice(0, 40) });
+          });
+
+          cardMap.forEach(function (ent, cardEl) {
+            if (!emittedCards.has(cardEl)) list.push(ent);
+          });
+
+          var delCandidates = doc.querySelectorAll('li, article, tr, [class*="materialCard"], [class*="MaterialCard"], [class*="downloadItem"], [class*="DownloadItem"], [class*="deleted"], [class*="Deleted"]');
+          for (var di = 0; di < delCandidates.length; di++) {
+            var el = delCandidates[di];
+            if (emittedCards.has(el) || cardMap.has(el)) continue;
+            if (el.querySelector('a[href*="detail?id="]')) continue;
+            var eCls = String(el.className || '');
+            if (/nav|header|footer|pager|paginat|sort|filter|toolbar|tab|modal|dialog/i.test(eCls)) continue;
+            var alreadyInside = false;
+            emittedCards.forEach(function (ec) {
+              if (ec.contains(el) || el.contains(ec)) alreadyInside = true;
+            });
+            if (alreadyInside) continue;
+            var eTxt = (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim();
+            if (!eTxt || eTxt.length > 400 || !isDeletedNotice(eTxt)) continue;
+            var dMeta = extractCardMeta(el, null);
+            var dId = tryExtractNumericId(el);
+            var dName = dMeta.packName || (dId ? ('삭제된 소재 (' + dId + ')') : (dMeta.cspType !== '기타' ? ('삭제된 ' + dMeta.cspType) : '삭제된 소재'));
+            var dKey = dId ? dId : ('del:' + simpleHash(dName + '|' + dMeta.cspType + '|' + dMeta.thumb));
+            if (!localSeenKeys.has(dKey)) {
+              localSeenKeys.add(dKey);
+              emittedCards.add(el);
+              list.push({
+                id: dId,
+                key: dKey,
+                sig: dMeta.sig,
+                thumb: dMeta.thumb,
+                cspType: dMeta.cspType,
+                packName: dName,
+                isDeleted: true,
+                hasDetailLink: false,
+              });
+            }
           }
+
           return list;
         }
 
-        var orderedIds = [];
-        var sigMap = {};
+        var orderedEntries = [];
         var isDownloadList = location.pathname.indexOf('download-list') !== -1;
         var curId = null;
         try { curId = new URL(location.href).searchParams.get('id'); } catch (e) {}
 
         try {
           if (location.pathname.indexOf('/detail') !== -1 && curId) {
-            orderedIds.push(curId);
+            orderedEntries.push({
+              id: curId,
+              key: curId,
+              sig: '',
+              thumb: '',
+              cspType: '기타',
+              packName: '',
+              isDeleted: false,
+              hasDetailLink: true,
+            });
           } else if (isDownloadList) {
             setHud('[클립스튜디오 소재 정리함] 목록 스캔 중...', '다운로드 페이지 목록을 확인하고 있습니다.', false);
             var baseUrl = new URL(location.href);
@@ -3241,10 +3675,10 @@
               var arr = pageMap.get(pg) || [];
               for (var k = 0; k < arr.length; k++) {
                 var entry = arr[k];
-                if (!seenAll.has(entry.id)) {
-                  seenAll.add(entry.id);
-                  orderedIds.push(entry.id);
-                  sigMap[entry.id] = entry.sig;
+                var uKey = entry.key || entry.id;
+                if (uKey && !seenAll.has(uKey)) {
+                  seenAll.add(uKey);
+                  orderedEntries.push(entry);
                 }
               }
             }
@@ -3261,39 +3695,51 @@
           return;
         }
 
-        if (!orderedIds.length) {
+        if (!orderedEntries.length) {
           setHud('[클립스튜디오 소재 정리함] 소재 없음', '로그인된 [내 다운로드] 또는 소재 상세 페이지에서 실행하십시오.', false);
           window.removeEventListener('message', onOrgCmd);
           return;
         }
 
+        var orderedIdsOnly = orderedEntries.map(function (en) { return en.id; }).filter(Boolean);
         var prevTopSet = new Set(topAnchorIds.slice(0, 20));
         var targets = [];
         var skippedCount = 0;
-        var anchorPrefix = orderedIds.slice(0, 30);
+        var anchorPrefix = orderedIdsOnly.slice(0, 30);
 
-        for (var ti = 0; ti < orderedIds.length; ti++) {
-          var cid = orderedIds[ti];
-          var known = knownMap[cid];
+        for (var ti = 0; ti < orderedEntries.length; ti++) {
+          var ent = orderedEntries[ti];
+          var knownKey = ent.id ? ent.id : ('delname:' + ent.packName);
+          var known = knownKey ? knownMap[knownKey] : null;
           var isDetailOnly = !isDownloadList;
           if (!fallbackMode && !isDetailOnly && known) {
-            var curSig = sigMap[cid] || '';
+            var curSig = ent.sig || '';
             var sigChanged = Boolean(curSig && known.sig && curSig !== known.sig);
-            var bumpedToTop = Boolean(lastScanCompleted && ti < 15 && prevTopSet.size > 0 && !prevTopSet.has(cid));
+            var bumpedToTop = Boolean(ent.id && lastScanCompleted && ti < 15 && prevTopSet.size > 0 && !prevTopSet.has(ent.id));
             if (!sigChanged && !bumpedToTop) {
               skippedCount += 1;
               continue;
             }
           }
-          targets.push({ id: cid, idx: ti, sig: sigMap[cid] || '' });
+          targets.push({
+            id: ent.id || '',
+            key: ent.key || '',
+            idx: ti,
+            sig: ent.sig || '',
+            thumb: ent.thumb || '',
+            cspType: ent.cspType || '기타',
+            packName: ent.packName || '',
+            isDeleted: Boolean(ent.isDeleted),
+            hasDetailLink: ent.hasDetailLink !== false,
+          });
         }
 
         post({
           type: 'TOTAL',
           total: targets.length,
-          allCount: orderedIds.length,
+          allCount: orderedEntries.length,
           skipped: skippedCount,
-          orderedIds: isDownloadList ? orderedIds : null,
+          orderedIds: isDownloadList ? orderedIdsOnly : null,
           topAnchorIds: isDownloadList ? anchorPrefix : null,
           fromList: isDownloadList,
         });
@@ -3304,32 +3750,6 @@
           window.removeEventListener('message', onOrgCmd);
           return;
         }
-
-        var TYPES = {
-          'Balloon': '말풍선',
-          'Image material': '화상 소재',
-          'Brush': '브러시',
-          'Pose': '포즈',
-          '3D head': '3D 머리',
-          '3D hand model': '3D 손',
-          '3D object': '3D 오브젝트',
-          'Gradient': '그라데이션',
-          'Gradient set': '그라데이션 세트',
-          'Color set': '컬러 세트',
-          'Workspace': '워크스페이스',
-          'Auto Action': '오토액션',
-          'Frame template': '컷선 템플릿',
-          'Layer template': '레이어 템플릿',
-          '3D image': '3D 화상',
-          '3D character': '3D 캐릭터',
-          '3D primitive': '3D 프리미티브',
-          'Panorama': '파노라마',
-          'Old format 3D file': '3D 구형식',
-          'Body shape': '체형',
-          'Animation': '애니메이션',
-          'Material catalog': '소재집',
-          'Tool settings (other)': '도구 설정(기타)',
-        };
 
         function segs(el) {
           var out = [];
@@ -3412,25 +3832,87 @@
         var cursor = 0;
 
         async function processOne(target) {
-          var id = target.id;
-          var docs = await Promise.all([
+          var id = target.id || '';
+          function makeDeletedResult(extraThumb, extraName, extraType) {
+            var finalName = extraName || target.packName || (id ? ('삭제된 소재 (' + id + ')') : '삭제된 소재');
+            var finalType = (extraType && extraType !== '기타') ? extraType : (target.cspType || '기타');
+            var finalThumb = extraThumb || target.thumb || '';
+            return {
+              id: id,
+              listPos: target.idx,
+              packMeta: { packName: finalName, cspType: finalType, thumb: finalThumb, cspVersion: '' },
+              items: [{
+                uuid: '',
+                packName: finalName,
+                subName: '',
+                cspType: finalType,
+                cspVersion: '',
+                thumb: finalThumb,
+                status: 'deleted_owned',
+                cardSig: target.sig || '',
+              }],
+            };
+          }
+
+          if (!target.hasDetailLink || !id) {
+            return makeDeletedResult('', '', '');
+          }
+
+          var settled = await Promise.allSettled([
             fetchDoc(O + '/ja-jp/detail?id=' + id),
             fetchDoc(O + '/en-us/detail?id=' + id),
           ]);
-          var ja = docs[0];
-          var en = docs[1];
-          var packName = originalName(ja.querySelector('h1'), en.querySelector('h1'));
-          if (!packName) throw new Error('상세 페이지 제목 없음');
-          var packType = typeOfDoc(en);
-          var packVer = extractVersion(en) || extractVersion(ja);
-          var og = ja.querySelector('meta[property="og:image"], meta[name="og:image"]');
-          var packThumb = og && og.content ? og.content : '';
-          var enFiles = filesOfDoc(en, id);
-          var jaFiles = filesOfDoc(ja, id);
-          var items = [];
+          var jaOk = settled[0].status === 'fulfilled';
+          var enOk = settled[1].status === 'fulfilled';
+          if (!jaOk && !enOk) {
+            var r0 = settled[0].reason;
+            var r1 = settled[1].reason;
+            if ((r0 && r0.isDeleted) || (r1 && r1.isDeleted) || target.isDeleted) {
+              return makeDeletedResult('', '', '');
+            }
+            throw r0 || r1 || new Error('상세 페이지 요청 실패');
+          }
 
-          jaFiles.forEach(function (f, uuid) {
-            var enF = enFiles.get(uuid);
+          var ja = jaOk ? settled[0].value : null;
+          var en = enOk ? settled[1].value : null;
+          var jaH1 = ja ? ja.querySelector('h1') : null;
+          var enH1 = en ? en.querySelector('h1') : null;
+          var jaOg = ja ? ja.querySelector('meta[property="og:image"], meta[name="og:image"]') : null;
+          var enOg = en ? en.querySelector('meta[property="og:image"], meta[name="og:image"]') : null;
+          var packThumb = (jaOg && jaOg.content) || (enOg && enOg.content) || target.thumb || '';
+          var enFiles = en ? filesOfDoc(en, id) : new Map();
+          var jaFiles = ja ? filesOfDoc(ja, id) : new Map();
+          var packName = originalName(jaH1, enH1);
+
+          var errBoxJa = ja ? ja.querySelector('.error, .notFound, [class*="error"], [class*="not-found"], [class*="deleted"]') : null;
+          var errBoxEn = en ? en.querySelector('.error, .notFound, [class*="error"], [class*="not-found"], [class*="deleted"]') : null;
+          var looksDeletedDetail = (!packName && jaFiles.size === 0 && enFiles.size === 0)
+            || isDeletedNotice(jaH1 ? jaH1.textContent : '')
+            || isDeletedNotice(enH1 ? enH1.textContent : '')
+            || (jaFiles.size === 0 && enFiles.size === 0 && (
+              (errBoxJa && isDeletedNotice(errBoxJa.textContent)) ||
+              (errBoxEn && isDeletedNotice(errBoxEn.textContent))
+            ))
+            || /^404\b|not found/i.test(String(packName || '').trim());
+
+          if (looksDeletedDetail || target.isDeleted) {
+            var dType = (en ? typeOfDoc(en) : '') || (ja ? typeOfDoc(ja) : '') || '';
+            var usableName = (!looksDeletedDetail && packName) ? packName : '';
+            return makeDeletedResult(packThumb, usableName, dType);
+          }
+
+          if (!packName) {
+            if (target.packName) return makeDeletedResult(packThumb, '', '');
+            throw new Error('상세 페이지 제목 없음');
+          }
+
+          var packType = (en ? typeOfDoc(en) : '') || (ja ? typeOfDoc(ja) : '') || target.cspType || '기타';
+          var packVer = (en ? extractVersion(en) : '') || (ja ? extractVersion(ja) : '');
+          var items = [];
+          var primaryFiles = jaFiles.size ? jaFiles : enFiles;
+
+          primaryFiles.forEach(function (f, uuid) {
+            var enF = jaFiles.size ? enFiles.get(uuid) : null;
             var subName = originalName(f.el, enF ? enF.el : null);
             if (!subName) return;
             items.push({
@@ -3579,7 +4061,7 @@
             hint.textContent = `연결 대상 주소: ${hosted}`;
             hint.style.color = 'var(--text-muted)';
           } else {
-            hint.textContent = '주의: 현재 미리보기 또는 로컬 주소입니다. 배포된 실제 웹 주소(GitHub Pages 등)에서 복사·등록해야 자동 연결됩니다.';
+            hint.textContent = '주의: 현재 미리보기 또는 로컬 주소입니다. 배포된 실제 웹 주소에서 복사·등록해야 자동 연결됩니다.';
             hint.style.color = 'var(--danger)';
           }
         }
@@ -3718,7 +4200,10 @@
 
       function upsertPackData(contentId, listPos, packMeta, incomingItems) {
         const cid = String(contentId || '').replace(/\D+/g, '');
-        const gKey = cid ? `cid:${cid}` : '';
+        const primaryName = String(
+          (incomingItems[0] && incomingItems[0].packName) || (packMeta && packMeta.packName) || ''
+        ).trim();
+        const gKey = cid ? `cid:${cid}` : (primaryName ? `name:${primaryName.replace(/\s+/g, ' ').trim().toLowerCase()}` : '');
         if (gKey && packMeta && typeof packMeta === 'object') {
           const prev = state.packMeta[gKey] || {};
           state.packMeta[gKey] = {
@@ -3728,7 +4213,9 @@
           };
         }
 
-        const existingPack = state.items.filter((x) => x.contentId === cid);
+        const existingPack = cid
+          ? state.items.filter((x) => x.contentId === cid)
+          : state.items.filter((x) => !x.contentId && primaryName && x.packName === primaryName);
         const byUuid = new Map();
         const bySub = new Map();
         existingPack.forEach((o) => {
@@ -3743,6 +4230,9 @@
           const norm = normalizeItem({ ...n, contentId: cid });
           if (!norm) return null;
           const same = (norm.uuid && byUuid.get(norm.uuid)) || bySub.get(`${norm.packName}|${norm.subName || ''}`);
+          const nextStatus = norm.status === 'deleted_owned'
+            ? 'deleted_owned'
+            : (same ? same.status : 'registered');
           const merged = {
             id: same ? same.id : uid('it'),
             contentId: cid,
@@ -3753,18 +4243,23 @@
             cspVersion: norm.cspVersion || (same ? same.cspVersion : ''),
             folderId: same ? same.folderId : (baseFallback.folderId || ''),
             subFolderId: same ? same.subFolderId : (baseFallback.subFolderId || ''),
-            status: same ? same.status : 'registered',
+            status: nextStatus,
             compatOverride: same ? same.compatOverride : 'auto',
             done: same ? same.done : allDone,
             order: orderVal,
             cardSig: norm.cardSig || (same ? same.cardSig : ''),
             thumb: norm.thumb || (same ? same.thumb : ''),
           };
-          if (!merged.folderId || merged.folderId === 'f_미분류') assignFolder(merged);
+          if (merged.status !== 'deleted_owned' && (!merged.folderId || merged.folderId === 'f_미분류')) {
+            assignFolder(merged);
+          }
           return merged;
         }).filter(Boolean);
 
-        state.items = state.items.filter((x) => x.contentId !== cid).concat(nextItems);
+        state.items = (cid
+          ? state.items.filter((x) => x.contentId !== cid)
+          : state.items.filter((x) => !(!x.contentId && primaryName && x.packName === primaryName))
+        ).concat(nextItems);
       }
 
       window.addEventListener('message', (e) => {
@@ -3778,9 +4273,12 @@
           const knownMap = {};
           state.items.forEach((it) => {
             const cid = String(it.contentId || '').replace(/\D+/g, '');
-            if (!cid) return;
-            if (!knownMap[cid]) knownMap[cid] = { sig: it.cardSig || '' };
-            else if (it.cardSig && !knownMap[cid].sig) knownMap[cid].sig = it.cardSig;
+            if (cid) {
+              if (!knownMap[cid]) knownMap[cid] = { sig: it.cardSig || '' };
+              else if (it.cardSig && !knownMap[cid].sig) knownMap[cid].sig = it.cardSig;
+            } else if (it.status === 'deleted_owned' && it.packName) {
+              knownMap[`delname:${it.packName}`] = { sig: it.cardSig || '' };
+            }
           });
           try {
             e.source.postMessage({
@@ -3840,8 +4338,9 @@
           if (Array.isArray(d.items) && d.items.length > 0) {
             upsertPackData(d.id, d.listPos, d.packMeta, d.items);
             run.ok += 1;
-            const label = d.items[0].packName || d.id;
-            prependProgressLog(`${label} (${d.items.length}개)`);
+            const isDel = d.items.some((it) => it && it.status === 'deleted_owned');
+            const label = d.items[0].packName || d.id || '삭제된 소재';
+            prependProgressLog(isDel ? `[삭제된 파일] ${label}` : `${label} (${d.items.length}개)`);
             saveState();
             scheduleRunRender();
           } else {
@@ -3994,7 +4493,7 @@
         box.innerHTML = defs.map((d) =>
           `<button type="button" class="filter-chip ${ui.statusFilter === d.id ? 'active' : ''}" data-status="${d.id}">${d.label}</button>`
         ).join('');
-        box.querySelectorAll('[data-status]').forEach((btn) => {
+        box.querySelectorAll('.filter-chip').forEach((btn) => {
           btn.onclick = () => {
             ui.statusFilter = btn.dataset.status;
             ui.page = 1;
@@ -4003,21 +4502,34 @@
         });
       }
 
-      function buildPaginationHtml(totalItems, page, pageSize, pos) {
-        const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+      function buildPaginationHtml(total, page, pageSize, pos) {
+        const totalPages = Math.max(1, Math.ceil(total / pageSize));
         if (totalPages <= 1) return '';
-        const nums = new Set([1, totalPages, page - 2, page - 1, page, page + 1, page + 2]);
-        const sorted = Array.from(nums).filter((n) => n >= 1 && n <= totalPages).sort((a, b) => a - b);
-        let btns = `<button type="button" class="page-btn" data-page="${page - 1}" ${page <= 1 ? 'disabled' : ''}>이전</button>`;
-        let prev = 0;
-        for (const n of sorted) {
-          if (prev && n - prev > 1) btns += '<span class="page-ellipsis">…</span>';
-          btns += `<button type="button" class="page-btn ${n === page ? 'active' : ''}" data-page="${n}">${n}</button>`;
-          prev = n;
+        const items = [];
+        items.push(`<button type="button" class="page-btn" data-page="${page - 1}" ${page <= 1 ? 'disabled' : ''}>이전</button>`);
+        const windowSize = 2;
+        const start = Math.max(1, page - windowSize);
+        const end = Math.min(totalPages, page + windowSize);
+        if (start > 1) {
+          items.push('<button type="button" class="page-btn" data-page="1">1</button>');
+          if (start > 2) items.push('<span class="page-ellipsis">…</span>');
         }
-        btns += `<button type="button" class="page-btn" data-page="${page + 1}" ${page >= totalPages ? 'disabled' : ''}>다음</button>`;
-        btns += `<span class="page-info">${page} / ${totalPages} 페이지 (총 ${totalItems}개)</span>`;
-        return `<div class="pagination-bar is-${pos}">${btns}</div>`;
+        for (let p = start; p <= end; p++) {
+          items.push(`<button type="button" class="page-btn ${p === page ? 'active' : ''}" data-page="${p}">${p}</button>`);
+        }
+        if (end < totalPages) {
+          if (end < totalPages - 1) items.push('<span class="page-ellipsis">…</span>');
+          items.push(`<button type="button" class="page-btn" data-page="${totalPages}">${totalPages}</button>`);
+        }
+        items.push(`<button type="button" class="page-btn" data-page="${page + 1}" ${page >= totalPages ? 'disabled' : ''}>다음</button>`);
+        items.push(`<span class="page-info">${page} / ${totalPages} 페이지 (총 ${total}개)</span>`);
+        return `<div class="pagination-bar is-${pos}">${items.join('')}</div>`;
+      }
+
+      function renderDeletedLineBadges(it) {
+        const isUnclassified = !it.folderId || it.folderId === 'f_미분류';
+        const hint = isUnclassified ? '직접 분류해야 합니다' : getFolderPath(it);
+        return `<span class="deleted-badge">삭제된 파일</span>${renderCspTypeBadge(it.cspType)}<span class="manual-cat-hint">${esc(hint)}</span>`;
       }
 
       function renderPackHeaderHtml(g, packTypeCache, gIdx) {
@@ -4030,25 +4542,35 @@
         const someDone = g.items.some((x) => x.done);
         const allDeleted = g.items.every((x) => x.status === 'deleted_owned');
         const someDeleted = !allDeleted && g.items.some((x) => x.status === 'deleted_owned');
-        const anyIncompat = g.items.some((x) => isItemIncompatible(x));
+        const anyIncompat = !allDeleted && g.items.some((x) => x.status !== 'deleted_owned' && isItemIncompatible(x));
         const collapsed = isGroupCollapsed(g.key);
 
         const badges = [];
-        if (packCspType === '소재집' || innerTypes.length >= 2) badges.push(renderCspTypeBadge('소재집'));
-        if (innerTypes.length) innerTypes.forEach((t) => badges.push(renderCspTypeBadge(t)));
-        else if (packCspType !== '소재집') badges.push(renderCspTypeBadge(packCspType));
-        if (verLabel) badges.push(`<span class="ver-badge">${esc(verLabel)}</span>`);
-        if (anyIncompat) badges.push('<span class="incompat-badge">사용 어려움 포함</span>');
-        if (allDeleted) badges.push('<span class="warn-badge">삭제됨·보유</span>');
-        else if (someDeleted) badges.push('<span class="warn-badge">삭제됨 일부 포함</span>');
+        if (allDeleted) {
+          badges.push('<span class="deleted-badge">삭제된 파일</span>');
+          if (innerTypes.length) innerTypes.forEach((t) => badges.push(renderCspTypeBadge(t)));
+          else badges.push(renderCspTypeBadge(packCspType));
+          const anyClassified = g.items.some((x) => x.folderId && x.folderId !== 'f_미분류');
+          if (!anyClassified) {
+            badges.push('<span class="manual-cat-hint">직접 분류해야 합니다</span>');
+          }
+        } else {
+          if (packCspType === '소재집' || innerTypes.length >= 2) badges.push(renderCspTypeBadge('소재집'));
+          if (innerTypes.length) innerTypes.forEach((t) => badges.push(renderCspTypeBadge(t)));
+          else if (packCspType !== '소재집') badges.push(renderCspTypeBadge(packCspType));
+          if (verLabel) badges.push(`<span class="ver-badge">${esc(verLabel)}</span>`);
+          if (anyIncompat) badges.push('<span class="incompat-badge">사용 어려움 포함</span>');
+          if (someDeleted) badges.push('<span class="warn-badge">삭제된 파일 일부 포함</span>');
+        }
 
         return {
           packThumb,
           packVer,
           innerTypes,
           collapsed,
+          allDeleted,
           headerHtml: `
-            <div class="pack-header ${allDone ? 'is-done' : ''}" data-gkey="${esc(g.key)}" data-pack-name="${esc(g.packName)}">
+            <div class="pack-header ${allDone ? 'is-done' : ''} ${allDeleted ? 'is-deleted' : ''}" data-gkey="${esc(g.key)}" data-pack-name="${esc(g.packName)}">
               <div class="pack-header-left">
                 <button type="button" class="pack-toggle-btn" data-gkey="${esc(g.key)}" aria-expanded="${collapsed ? 'false' : 'true'}" title="${collapsed ? '소재집 펼치기' : '소재집 접기'}">
                   <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
@@ -4063,8 +4585,7 @@
                   <div class="pack-badges">${badges.join('')}</div>
                   <div class="pack-title-line">
                     <span class="pack-title-text">${esc(g.packName)}</span>
-                    <span class="pack-sep">/</span>
-                    <span class="pack-id">${esc(g.contentId || '번호 없음')}</span>
+                    ${allDeleted ? '' : `<span class="pack-sep">/</span><span class="pack-id">${esc(g.contentId || '번호 없음')}</span>`}
                     <span class="count-pill">${g.items.length}개</span>
                   </div>
                 </div>
@@ -4090,18 +4611,23 @@
 
       function buildListRow(it, opts = {}) {
         const isSub = Boolean(opts.isSub);
-        const incompat = isItemIncompatible(it);
-        const verLabel = formatCspVersionBadge(it.cspVersion);
-        const thumb = isSafeImgUrl(it.thumb) ? it.thumb : (opts.fallbackThumb || makeFallbackThumb(it.cspType));
+        const isDeleted = it.status === 'deleted_owned';
+        const incompat = !isDeleted && isItemIncompatible(it);
+        const verLabel = isDeleted ? '' : formatCspVersionBadge(it.cspVersion);
+        const thumb = isSafeImgUrl(it.thumb) ? it.thumb : (opts.fallbackThumb || makeFallbackThumb(isDeleted ? '삭제' : it.cspType));
         const multi = isMultiItem(it);
-        const badges = [renderCspTypeBadge(it.cspType)];
-        if (verLabel) badges.push(`<span class="ver-badge">${esc(verLabel)}</span>`);
-        if (incompat) badges.push('<span class="incompat-badge">사용 어려움</span>');
-        if (it.status === 'deleted_owned') badges.push('<span class="warn-badge">삭제됨·보유</span>');
-        badges.push(`<span class="folder-tag">${esc(getFolderPath(it))}</span>`);
+        const badges = [];
+        if (isDeleted) {
+          badges.push(renderDeletedLineBadges(it));
+        } else {
+          badges.push(renderCspTypeBadge(it.cspType));
+          if (verLabel) badges.push(`<span class="ver-badge">${esc(verLabel)}</span>`);
+          if (incompat) badges.push('<span class="incompat-badge">사용 어려움</span>');
+          badges.push(`<span class="folder-tag">${esc(getFolderPath(it))}</span>`);
+        }
 
         return `
-          <div class="list-row ${isSub ? 'is-sub' : ''} ${it.done ? 'is-done' : ''} ${incompat ? 'is-incompat' : ''}" id="item-${esc(it.id)}" data-copy-id="${esc(it.id)}" title="클릭하면 이름을 복사합니다.">
+          <div class="list-row ${isSub ? 'is-sub' : ''} ${it.done ? 'is-done' : ''} ${isDeleted ? 'is-deleted' : (incompat ? 'is-incompat' : '')}" id="item-${esc(it.id)}" data-copy-id="${esc(it.id)}" title="클릭하면 이름을 복사합니다.">
             <div class="cb-col" data-stop="1">
               <input class="csp-cb item-cb" type="checkbox" data-done-id="${esc(it.id)}" ${it.done ? 'checked' : ''} title="정리 완료" />
             </div>
@@ -4110,11 +4636,10 @@
               <div class="line-csp">${badges.join('')}</div>
               <div class="line-pack ${multi ? '' : 'single-bold'}">
                 <span class="pack-title">${esc(it.packName)}</span>
-                <span class="pack-sep">/</span>
-                <span class="pack-id">${esc(it.contentId || '번호 없음')}</span>
+                ${isDeleted ? '' : `<span class="pack-sep">/</span><span class="pack-id">${esc(it.contentId || '번호 없음')}</span>`}
               </div>
               ${multi ? `<div class="line-sub">${esc(it.subName)}</div>` : ''}
-              ${renderRecHtml(it)}
+              ${isDeleted ? '' : renderRecHtml(it)}
             </div>
             <div class="row-actions" data-stop="1">
               <button type="button" class="mini-del-btn" data-del-id="${esc(it.id)}" style="height:32px;">삭제</button>
@@ -4129,15 +4654,20 @@
       }
 
       function buildSingleCard(it) {
-        const incompat = isItemIncompatible(it);
-        const verLabel = formatCspVersionBadge(it.cspVersion);
-        const thumb = isSafeImgUrl(it.thumb) ? it.thumb : makeFallbackThumb(it.cspType);
-        const badges = [renderCspTypeBadge(it.cspType)];
-        if (verLabel) badges.push(`<span class="ver-badge">${esc(verLabel)}</span>`);
-        if (incompat) badges.push('<span class="incompat-badge">사용 어려움</span>');
-        if (it.status === 'deleted_owned') badges.push('<span class="warn-badge">삭제됨·보유</span>');
+        const isDeleted = it.status === 'deleted_owned';
+        const incompat = !isDeleted && isItemIncompatible(it);
+        const verLabel = isDeleted ? '' : formatCspVersionBadge(it.cspVersion);
+        const thumb = isSafeImgUrl(it.thumb) ? it.thumb : makeFallbackThumb(isDeleted ? '삭제' : it.cspType);
+        const badges = [];
+        if (isDeleted) {
+          badges.push(renderDeletedLineBadges(it));
+        } else {
+          badges.push(renderCspTypeBadge(it.cspType));
+          if (verLabel) badges.push(`<span class="ver-badge">${esc(verLabel)}</span>`);
+          if (incompat) badges.push('<span class="incompat-badge">사용 어려움</span>');
+        }
         return `
-          <div class="asset-card ${it.done ? 'is-done' : ''} ${incompat ? 'is-incompat' : ''}" id="item-${esc(it.id)}" data-copy-id="${esc(it.id)}" title="클릭하면 이름을 복사합니다.">
+          <div class="asset-card ${it.done ? 'is-done' : ''} ${isDeleted ? 'is-deleted' : (incompat ? 'is-incompat' : '')}" id="item-${esc(it.id)}" data-copy-id="${esc(it.id)}" title="클릭하면 이름을 복사합니다.">
             <div class="card-thumb-wrap">
               <img src="${esc(thumb)}" referrerpolicy="no-referrer" loading="lazy" alt="" />
               <div class="card-cb-wrap" data-stop="1" title="정리 완료">
@@ -4153,10 +4683,9 @@
               <div class="line-csp">${badges.join('')}</div>
               <div class="line-pack single-bold">
                 <span class="pack-title">${esc(it.packName)}</span>
-                <span class="pack-sep">/</span>
-                <span class="pack-id">${esc(it.contentId || '번호 없음')}</span>
+                ${isDeleted ? '' : `<span class="pack-sep">/</span><span class="pack-id">${esc(it.contentId || '번호 없음')}</span>`}
               </div>
-              ${renderRecHtml(it)}
+              ${isDeleted ? '' : renderRecHtml(it)}
               <div class="card-foot" data-stop="1">
                 <button type="button" class="mini-del-btn" data-del-id="${esc(it.id)}">삭제</button>
               </div>
@@ -4182,9 +4711,9 @@
           flushSingles();
           const gIdx = renderedPackGroups.length;
           renderedPackGroups.push({ key: g.key, items: g.items });
-          const { packThumb, collapsed, headerHtml } = renderPackHeaderHtml(g, packTypeCache, gIdx);
+          const { packThumb, collapsed, allDeleted, headerHtml } = renderPackHeaderHtml(g, packTypeCache, gIdx);
           sections.push(`
-            <section class="pack-group ${collapsed ? 'is-collapsed' : ''}" data-gkey="${esc(g.key)}">
+            <section class="pack-group ${collapsed ? 'is-collapsed' : ''} ${allDeleted ? 'is-deleted' : ''}" data-gkey="${esc(g.key)}">
               ${headerHtml}
               <div class="pack-list">${g.items.map((it) => buildListRow(it, { isSub: true, fallbackThumb: packThumb })).join('')}</div>
             </section>
@@ -4211,20 +4740,24 @@
           flushSingles();
           const gIdx = renderedPackGroups.length;
           renderedPackGroups.push({ key: g.key, items: g.items });
-          const { packThumb, packVer, innerTypes, collapsed, headerHtml } = renderPackHeaderHtml(g, packTypeCache, gIdx);
+          const { packThumb, packVer, innerTypes, collapsed, allDeleted, headerHtml } = renderPackHeaderHtml(g, packTypeCache, gIdx);
           const mixedTypes = innerTypes.length >= 2;
           const subCards = g.items.map((it) => {
-            const incompat = isItemIncompatible(it);
-            const verLabel = formatCspVersionBadge(it.cspVersion);
+            const isDeleted = it.status === 'deleted_owned';
+            const incompat = !isDeleted && isItemIncompatible(it);
+            const verLabel = isDeleted ? '' : formatCspVersionBadge(it.cspVersion);
             const thumb = isSafeImgUrl(it.thumb) ? it.thumb : packThumb;
-            const showIndividualBadge = mixedTypes || (verLabel && it.cspVersion !== packVer) || it.status === 'deleted_owned' || incompat;
+            const showIndividualBadge = isDeleted || mixedTypes || (verLabel && it.cspVersion !== packVer) || incompat;
             const cardBadges = [];
-            if (mixedTypes) cardBadges.push(renderCspTypeBadge(it.cspType));
-            if (verLabel && it.cspVersion !== packVer) cardBadges.push(`<span class="ver-badge">${esc(verLabel)}</span>`);
-            if (incompat) cardBadges.push('<span class="incompat-badge">사용 어려움</span>');
-            if (it.status === 'deleted_owned') cardBadges.push('<span class="warn-badge">삭제됨·보유</span>');
+            if (isDeleted) {
+              cardBadges.push(renderDeletedLineBadges(it));
+            } else {
+              if (mixedTypes) cardBadges.push(renderCspTypeBadge(it.cspType));
+              if (verLabel && it.cspVersion !== packVer) cardBadges.push(`<span class="ver-badge">${esc(verLabel)}</span>`);
+              if (incompat) cardBadges.push('<span class="incompat-badge">사용 어려움</span>');
+            }
             return `
-              <div class="asset-card ${it.done ? 'is-done' : ''} ${incompat ? 'is-incompat' : ''}" id="item-${esc(it.id)}" data-copy-id="${esc(it.id)}" title="클릭하면 이름을 복사합니다.">
+              <div class="asset-card ${it.done ? 'is-done' : ''} ${isDeleted ? 'is-deleted' : (incompat ? 'is-incompat' : '')}" id="item-${esc(it.id)}" data-copy-id="${esc(it.id)}" title="클릭하면 이름을 복사합니다.">
                 <div class="card-thumb-wrap">
                   <img src="${esc(thumb)}" referrerpolicy="no-referrer" loading="lazy" alt="" />
                   <div class="card-cb-wrap" data-stop="1" title="정리 완료">
@@ -4239,7 +4772,7 @@
                 <div class="card-body">
                   ${showIndividualBadge ? `<div class="line-csp">${cardBadges.join('')}</div>` : ''}
                   <div class="line-sub">${esc(it.subName || it.packName)}</div>
-                  ${renderRecHtml(it)}
+                  ${isDeleted ? '' : renderRecHtml(it)}
                   <div class="card-foot" data-stop="1">
                     <button type="button" class="mini-del-btn" data-del-id="${esc(it.id)}">삭제</button>
                   </div>
@@ -4249,7 +4782,7 @@
           }).join('');
 
           sections.push(`
-            <section class="pack-group ${collapsed ? 'is-collapsed' : ''}" data-gkey="${esc(g.key)}">
+            <section class="pack-group ${collapsed ? 'is-collapsed' : ''} ${allDeleted ? 'is-deleted' : ''}" data-gkey="${esc(g.key)}">
               ${headerHtml}
               <div class="pack-grid">${subCards}</div>
             </section>
@@ -4660,7 +5193,7 @@
             return;
           }
           if (!item.order) item.order = baseOrder - idx;
-          if (!item.folderId) assignFolder(item);
+          if (!item.folderId && item.status !== 'deleted_owned') assignFolder(item);
           existingKeys.add(key);
           state.items.push(item);
           added += 1;
@@ -5000,7 +5533,7 @@
         document.getElementById('copyBookmarkletBtn').onclick = async () => {
           const code = buildBookmarkletCode();
           if (code === '#') {
-            showToast('배포된 실제 웹 주소(GitHub Pages 등)에서 복사하십시오.', { error: true });
+            showToast('배포된 실제 웹 주소에서 복사하십시오.', { error: true });
             return;
           }
           const ok = await copyToClipboard(code);

@@ -2262,7 +2262,7 @@
       const ORG_SRC = `CSP_ORG_V5_HOST_${PATH_HASH}`;
       const WIN_NAME = `csp_org_v5_win_${PATH_HASH}`;
       const HASH_IMPORT_PREFIX = `#csp-v5-import-${PATH_HASH}=`;
-      const COLLECTOR_VER = 6;
+      const COLLECTOR_VER = 7;
 
       try {
         if (!window.name || window.name.startsWith('csp_org_')) {
@@ -3520,8 +3520,9 @@
         function isGoneDoc(doc) {
           if (!doc) return false;
           if (doc.querySelector('a[href*="search?type="], a[href*="uuid="]')) return false;
-          if (isLoginPage(doc, doc._resUrl)) return false;
           var txt = getMainPlainText(doc);
+          if (isDeletedNotice(txt)) return true;
+          if (isLoginPage(doc, doc._resUrl)) return false;
           if (isTempErrorNotice(txt)) return false;
           var h = doc.querySelector('h1');
           var title = h ? String(h.textContent || '').replace(/\s+/g, ' ').trim() : '';
@@ -3547,13 +3548,17 @@
 
         function getMainPlainText(doc) {
           if (!doc) return '';
-          var mainEl = doc.querySelector('main, [role="main"], #main, #content');
-          var raw = mainEl ? (mainEl.textContent || '') : (doc.body ? (doc.body.textContent || '') : '');
-          return raw.replace(/\s+/g, ' ').trim();
+          var mainEl = doc.querySelector('main, [role="main"], #main, #content') || doc.body;
+          if (!mainEl) return '';
+          var clone = mainEl.cloneNode(true);
+          clone.querySelectorAll('script, style, noscript, template, header, footer, nav').forEach(function (n) { n.remove(); });
+          return String(clone.textContent || '').replace(/\s+/g, ' ').trim();
         }
 
         function isTempErrorNotice(txt) {
-          return /too many requests|rate limit|maintenance|temporarily unavailable|점검|일시적|アクセス集中|メンテナンス|しばらくしてから/i.test(String(txt || ''));
+          var t = String(txt || '');
+          if (isDeletedNotice(t) || t.length > 1500) return false;
+          return /too many requests|rate limit|maintenance|temporarily unavailable|점검|일시적|アクセス集中|メンテナンス|しばらくしてから/i.test(t);
         }
 
         function isBadMetaAncestor(el, root) {
